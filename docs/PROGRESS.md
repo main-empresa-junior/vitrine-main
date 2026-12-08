@@ -319,3 +319,36 @@ usuário de teste.
 
 Próximo: criar a conta do Resend com `mainej@uem.br` e definir `RESEND_API_KEY` e
 `PROJECT_REQUEST_EMAIL_TO` no `.env.local` e na Vercel; confirmar o prazo de guarda dos dados; conferir uma vez, com login real, que o `amr` traz o horário do login.
+
+## Ajustes de dezembro: canto, contato, botões, rolagem, carregamento e painel (concluída)
+
+- **Canto:** só o botão "?" (cor única), com o convite "Dúvidas? Fale com o Orbi" ao passar o
+  mouse ou focar; as brincadeiras do Orbi e o `orbi-actions` saíram.
+- **Sobre e contato:** a seção "Sobre a Main" saiu; o rodapé "Contato" (em todas as páginas) tem o
+  e-mail, "Bloco C56, sala 111, DIN/UEM — Maringá, PR", o botão "Solicitar projeto" e uma faixa
+  centralizada com MAIN, UEM e "Vitrine desenvolvida pela MAIN". O link "Contato" do cabeçalho
+  aponta para `#contato`; o chat também mostra o endereço.
+- **Botões:** primários com uma cor só (`brand-violet`, 4,6:1 com branco), preenchendo até a
+  borda; cada variante pinta a própria borda (o `cn` não usa tailwind-merge, então duas cores de
+  borda ou de texto brigavam: era por isso que o ícone de excluir não ficava vermelho; agora há a
+  variante `dangerGhost`).
+- **Rolagem da órbita:** cada gesto (roda, trackpad com inércia, arrasto no celular) avança uma
+  parada só (`stop-stepping.ts`, testado; `useStopStepping`); nas pontas a página rola normal; o
+  chat e os diálogos rolam sem mexer na cena.
+- **Carregamento da home:** a tela de espera com o Orbi fica até a cena desenhar os planetas
+  (`SceneReadySignal`), escondendo o resto da página por CSS desde o primeiro HTML; no máximo
+  10 s; sem WebGL ou sem JavaScript, nada muda.
+- **Painel:** busca de projetos só ao enviar, com botão de limpar; campos com foco na própria borda;
+  `Date.now()` do limite de sessão só na hora da requisição (`connection()`), corrigindo o erro de
+  pré-renderização em `/dashboard`.
+- **Celular pequeno:** campo de data do Safari dentro da caixa e cabeçalhos das listas editáveis
+  quebrando linha.
+- **Visual:** céu CSS com blocos de tamanhos primos entre si (sem grade), cometa que entra e sai
+  fora da tela em qualquer proporção, ícone da aba só com o hexágono da Main.
+- **Formulários:** campos obrigatórios marcados com um asterisco vermelho (`RequiredMark`), que o
+  leitor de tela lê como "obrigatório" ou "obrigatório para publicar", com uma legenda visual no
+  topo de cada formulário; no editor de projeto, a coluna da prévia cabe na tela, rola por dentro e
+  mantém os botões de salvar à vista. O `connection()` passou para o início do
+  `requireTeamMember`, porque o `getClaims` do Supabase também lê a hora.
+- Pendente: aba de usuários no painel (depende de decisão sobre a chave de administrador do
+  Supabase e o jeito de convidar).
