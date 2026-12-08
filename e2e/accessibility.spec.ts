@@ -40,6 +40,11 @@ const PAGES: readonly PageCheck[] = [
     open: (page) => page.goto('/dashboard').then(() => undefined),
   },
   {
+    name: 'team',
+    needsLogin: true,
+    open: (page) => page.goto('/dashboard/team').then(() => undefined),
+  },
+  {
     name: 'project requests',
     needsLogin: true,
     open: (page) => page.goto('/dashboard/requests').then(() => undefined),

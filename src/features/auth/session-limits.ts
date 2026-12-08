@@ -11,14 +11,23 @@ export const SESSION_LIMITS = {
   maxSessionMs: 8 * HOUR_MS,
 } as const;
 
-export type SignOutReason = 'inactive' | 'expired' | 'elsewhere';
+export type SignOutReason = 'inactive' | 'expired' | 'elsewhere' | 'removed' | 'invite';
 
-export const SIGN_OUT_REASONS: readonly SignOutReason[] = ['inactive', 'expired', 'elsewhere'];
+export const SIGN_OUT_REASONS: readonly SignOutReason[] = [
+  'inactive',
+  'expired',
+  'elsewhere',
+  'removed',
+  'invite',
+];
 
 export const SIGN_OUT_MESSAGES: Record<SignOutReason, string> = {
   inactive: 'Sua sessão expirou por inatividade. Entre novamente.',
   expired: 'Sua sessão chegou ao limite de 8 horas. Entre novamente.',
   elsewhere: 'Você saiu do painel em outra aba. Entre novamente.',
+  removed: 'Seu acesso ao painel foi removido. Fale com a diretoria da Main se for um engano.',
+  invite:
+    'O link do convite expirou ou já foi usado. Peça um novo convite a quem administra a equipe.',
 };
 
 type AuthMethod = { method?: unknown; timestamp?: unknown };

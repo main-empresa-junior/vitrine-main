@@ -16,6 +16,7 @@ export type Database = {
           project_id: string;
           url: string | null;
         };
+        ComputedFields: never;
         Insert: {
           id?: string;
           name: string;
@@ -48,6 +49,7 @@ export type Database = {
           project_id: string;
           title: string;
         };
+        ComputedFields: never;
         Insert: {
           description?: string;
           id?: string;
@@ -81,6 +83,7 @@ export type Database = {
           position: number;
           project_id: string;
         };
+        ComputedFields: never;
         Insert: {
           alt: string;
           created_at?: string;
@@ -122,6 +125,7 @@ export type Database = {
           platform: Database['public']['Enums']['request_platform'];
           status: Database['public']['Enums']['request_status'];
         };
+        ComputedFields: never;
         Insert: {
           client_name: string;
           consent: boolean;
@@ -173,6 +177,7 @@ export type Database = {
           updated_at: string;
           year: number;
         };
+        ComputedFields: never;
         Insert: {
           client?: string;
           color_accent: string;
@@ -215,11 +220,40 @@ export type Database = {
         };
         Relationships: [];
       };
+      team_members: {
+        Row: {
+          created_at: string;
+          email: string;
+          id: string;
+          is_admin: boolean;
+          name: string;
+          role: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          email: string;
+          id: string;
+          is_admin?: boolean;
+          name: string;
+          role: string;
+        };
+        Update: {
+          created_at?: string;
+          email?: string;
+          id?: string;
+          is_admin?: boolean;
+          name?: string;
+          role?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
     };
     Functions: {
+      is_team_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       submit_project_request: {
         Args: {
           p_client_name: string;

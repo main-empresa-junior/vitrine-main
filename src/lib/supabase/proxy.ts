@@ -40,6 +40,12 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     return redirectKeepingCookies(request, response, LOGIN_PATH, { reason: 'expired' });
   }
 
+  // Chegar ao login com um motivo (sessão vencida, acesso removido) encerra a sessão que sobrou.
+  if (claims && isLoginPage && request.nextUrl.searchParams.has('reason')) {
+    await supabase.auth.signOut({ scope: 'local' });
+    return response;
+  }
+
   const isSignedIn = Boolean(claims);
 
   if (!isSignedIn && !isLoginPage) {

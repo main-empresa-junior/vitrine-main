@@ -21,9 +21,13 @@ export default async function DashboardAppLayout({ children }: { children: React
               <Logo variant="onDark" className="hidden h-10 dark:block" />
             </Link>
             <nav aria-label="Painel">
-              <DashboardHeaderItems email={member.email} placement="bar" />
+              <DashboardHeaderItems email={member.email} isAdmin={member.isAdmin} placement="bar" />
               <MobileMenu>
-                <DashboardHeaderItems email={member.email} placement="menu" />
+                <DashboardHeaderItems
+                  email={member.email}
+                  isAdmin={member.isAdmin}
+                  placement="menu"
+                />
               </MobileMenu>
             </nav>
           </div>

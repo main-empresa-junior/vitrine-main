@@ -5,11 +5,12 @@ import { cn } from '@/lib/utils/cn';
 import { GuardedLink } from './GuardedLink';
 import { SignOutButton } from './SignOutButton';
 
-type DashboardHeaderItem = 'email' | 'requests' | 'site' | 'theme' | 'signOut';
+type DashboardHeaderItem = 'email' | 'requests' | 'team' | 'site' | 'theme' | 'signOut';
 
 const DASHBOARD_HEADER_ITEMS: readonly DashboardHeaderItem[] = [
   'email',
   'requests',
+  'team',
   'site',
   'theme',
   'signOut',
@@ -17,10 +18,11 @@ const DASHBOARD_HEADER_ITEMS: readonly DashboardHeaderItem[] = [
 
 type DashboardHeaderItemsProps = {
   email: string;
+  isAdmin: boolean;
   placement: HeaderPlacement;
 };
 
-export function DashboardHeaderItems({ email, placement }: DashboardHeaderItemsProps) {
+export function DashboardHeaderItems({ email, isAdmin, placement }: DashboardHeaderItemsProps) {
   const isMenu = placement === 'menu';
   const width = cn(isMenu && 'w-full');
 
@@ -34,6 +36,12 @@ export function DashboardHeaderItems({ email, placement }: DashboardHeaderItemsP
             Pedidos de projeto
           </GuardedLink>
         );
+      case 'team':
+        return isAdmin ? (
+          <GuardedLink href="/dashboard/team" variant="secondary" size="sm" className={width}>
+            Equipe
+          </GuardedLink>
+        ) : null;
       case 'site':
         return (
           <GuardedLink href="/" variant="secondary" size="sm" className={width}>
@@ -55,7 +63,9 @@ export function DashboardHeaderItems({ email, placement }: DashboardHeaderItemsP
   return (
     <ul className={cn(HEADER_LIST_CLASSES[placement], !isMenu && 'gap-3')}>
       {DASHBOARD_HEADER_ITEMS.map((item) => (
-        <li key={item}>{renderItem(item)}</li>
+        <li key={item} className="empty:hidden">
+          {renderItem(item)}
+        </li>
       ))}
     </ul>
   );
