@@ -58,6 +58,8 @@ privacy page.
 | `NEXT_PUBLIC_SITE_URL`                 | Public URL of the site, used for metadata, sitemap and robots |
 | `PROJECT_REQUEST_EMAIL_TO`             | Where each new project request is emailed (`mainej@uem.br`)   |
 | `PROJECT_REQUEST_IP_SALT`              | Random secret mixed into the IP hash used by the rate limit   |
+| `RESEND_API_KEY`                       | Resend API key; empty = request emails are only logged        |
+| `RESEND_FROM`                          | Optional sender; defaults to `onboarding@resend.dev`          |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`       | Cloudflare Turnstile site key (empty = turned off)            |
 | `TURNSTILE_SECRET_KEY`                 | Cloudflare Turnstile secret key (empty = turned off)          |
 
@@ -65,9 +67,16 @@ privacy page.
 
 `/solicitar-projeto` saves every request in `project_requests` through the database function
 `submit_project_request`, the only way visitors can write to that table. The team reads them and
-changes their status at `/dashboard/requests`. After saving, the server emails the team
-(`src/features/project-requests/mailer.ts`); if the email fails, the request stays saved and the
-failure is logged.
+changes their status at `/dashboard/requests`. After saving, the server emails the team through
+[Resend](https://resend.com) (`src/features/project-requests/mailer.ts`); if the email fails, the
+request stays saved and the failure is logged. Without `RESEND_API_KEY` (development and the
+end-to-end tests) the email is only logged.
+
+Resend setup: create the Resend account **with `mainej@uem.br`** (the free plan, 100 emails a day,
+is enough), create an API key with "Sending access" and set `RESEND_API_KEY` in `.env.local` and in
+Vercel. Until Main has its own domain, Resend only delivers from `onboarding@resend.dev` to the
+account owner's address, so `PROJECT_REQUEST_EMAIL_TO` must be that same address. With a domain,
+verify it in Resend and set `RESEND_FROM` (for example `Main <pedidos@dominio.com.br>`).
 
 Spam protection, all checked on the server:
 

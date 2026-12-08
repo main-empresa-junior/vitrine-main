@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { todayInBrazil } from './dates';
 import { buildProjectRequestEmail, escapeHtml } from './email';
 import { formatBrazilPhone, phoneDigits } from './phone';
+import { toResendPayload } from './resend';
 import { type ProjectRequestInput, projectRequestSchema } from './schema';
 import { looksAutomated, MIN_FILL_MS } from './spam';
 
@@ -102,5 +103,19 @@ describe('buildProjectRequestEmail', () => {
     expect(email.subject).toBe('Novo pedido de projeto: <b>Loja</b> Bcc: alguem@x.com');
     expect(email.replyTo).toBe('contato@padaria.com.br');
     expect(email.to).toBe('mainej@uem.br');
+  });
+});
+
+describe('toResendPayload', () => {
+  it('sends to the team and lets them reply straight to the client', () => {
+    const message = buildProjectRequestEmail(projectRequestSchema.parse(VALID), 'mainej@uem.br');
+    expect(toResendPayload(message, 'Vitrine <onboarding@resend.dev>')).toEqual({
+      from: 'Vitrine <onboarding@resend.dev>',
+      to: ['mainej@uem.br'],
+      reply_to: 'contato@padaria.com.br',
+      subject: 'Novo pedido de projeto: Padaria Pão Quente',
+      text: message.text,
+      html: message.html,
+    });
   });
 });

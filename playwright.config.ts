@@ -25,5 +25,7 @@ export default defineConfig({
         url: `http://localhost:${PORT}`,
         timeout: 300_000,
         reuseExistingServer: true,
+        // Os testes enviam pedidos de verdade ao banco, mas nunca e-mails: sem chave, só log.
+        env: { RESEND_API_KEY: '' },
       },
 });
