@@ -8,4 +8,5 @@ export function contactMailto(subject = CONTACT_SUBJECT, body?: string): string 
   return `mailto:${CONTACT_EMAIL}?${query}${bodyQuery}`;
 }
 
-export const CONTACT_ADDRESS = 'Bloco C56, sala 111 no DIN/UEM';
+export const CONTACT_ADDRESS = 'Bloco C56, sala 111, DIN/UEM';
+export const CONTACT_CITY = 'Maringá, PR';
