@@ -39,7 +39,7 @@ export function DevelopersField() {
                 key={field.id}
                 className="flex flex-col gap-3 rounded-field border border-border p-4"
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-semibold">Pessoa {index + 1}</p>
                   <ReorderButtons
                     itemLabel={`pessoa ${index + 1}`}

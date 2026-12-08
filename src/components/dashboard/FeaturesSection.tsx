@@ -35,7 +35,7 @@ export function FeaturesSection() {
                 key={field.id}
                 className="flex flex-col gap-3 rounded-field border border-border p-4"
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-semibold">Funcionalidade {index + 1}</p>
                   <ReorderButtons
                     itemLabel={itemLabel}

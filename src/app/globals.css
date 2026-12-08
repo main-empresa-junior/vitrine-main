@@ -220,6 +220,17 @@
     visibility: visible;
   }
 
+  /* No Safari do iPhone o campo de data ignora a largura da caixa e centraliza o texto. */
+  @supports (-webkit-touch-callout: none) {
+    input[type='date'] {
+      appearance: none;
+      min-height: 3rem;
+    }
+    input[type='date']::-webkit-date-and-time-value {
+      text-align: left;
+    }
+  }
+
   /* O foco levado à tela pelo teclado não para atrás do cabeçalho fixo nem dos controles do rodapé. */
   html {
     scroll-padding-block: 6rem 8rem;
