@@ -4,12 +4,12 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'dang
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-brand-violet text-white hover:brightness-90',
+  primary: 'border-transparent bg-brand-violet text-white hover:brightness-90',
   secondary: 'border-border text-foreground hover:border-focus',
-  ghost: 'text-foreground hover:bg-surface-strong',
-  danger: 'bg-danger-700 text-white hover:brightness-110',
+  ghost: 'border-transparent text-foreground hover:bg-surface-strong',
+  danger: 'border-transparent bg-danger-700 text-white hover:brightness-110',
   // Ação destrutiva discreta (ícone de excluir): vermelha, sem fundo.
-  dangerGhost: 'text-danger hover:bg-surface-strong',
+  dangerGhost: 'border-transparent text-danger hover:bg-surface-strong',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -29,9 +29,10 @@ export function buttonClasses({
   size = 'md',
   className,
 }: ButtonStyleOptions = {}): string {
-  // A borda transparente aparece na cor do sistema no modo de alto contraste (forced-colors).
+  // Cada variante pinta a própria borda (sem tailwind-merge, duas cores de borda brigariam); a
+  // transparente aparece na cor do sistema no modo de alto contraste (forced-colors).
   return cn(
-    'inline-flex items-center border-2 border-transparent justify-center gap-2 rounded-full font-bold transition duration-200 ease-out-soft disabled:cursor-not-allowed disabled:opacity-60',
+    'inline-flex items-center border-2 justify-center gap-2 rounded-full font-bold transition duration-200 ease-out-soft disabled:cursor-not-allowed disabled:opacity-60',
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     className,
