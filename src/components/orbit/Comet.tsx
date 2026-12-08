@@ -8,6 +8,7 @@ import {
   BufferGeometry,
   type Group,
   type LineSegments,
+  type PerspectiveCamera,
   type Sprite,
   Vector3,
 } from 'three';
@@ -21,6 +22,8 @@ const MIN_WAIT_SECONDS = 9;
 const WAIT_VARIATION_SECONDS = 12;
 const DISTANCE_AHEAD = 520;
 const TAIL_LENGTH = 70;
+// Folga além da borda da tela, para a cauda inteira entrar e sair fora de vista.
+const OFFSCREEN_MARGIN = 40;
 
 type Flight = { start: Vector3; end: Vector3; startedAt: number };
 
@@ -51,15 +54,19 @@ export function Comet() {
       const right = new Vector3().crossVectors(forward, camera.up).normalize();
       const up = new Vector3().crossVectors(right, forward).normalize();
       const center = camera.position.clone().addScaledVector(forward, DISTANCE_AHEAD);
+      // Largura visível na distância do cometa: ele nasce e some fora da tela em qualquer proporção.
+      const { fov, aspect } = camera as PerspectiveCamera;
+      const halfHeight = Math.tan((fov * Math.PI) / 360) * DISTANCE_AHEAD;
+      const reach = halfHeight * aspect + TAIL_LENGTH + OFFSCREEN_MARGIN;
       const side = Math.random() < 0.5 ? -1 : 1;
       const start = center
         .clone()
-        .addScaledVector(right, -320 * side)
-        .addScaledVector(up, 160 + Math.random() * 80);
+        .addScaledVector(right, -reach * side)
+        .addScaledVector(up, halfHeight * (0.4 + Math.random() * 0.4));
       const end = center
         .clone()
-        .addScaledVector(right, 320 * side)
-        .addScaledVector(up, -60 + Math.random() * 60);
+        .addScaledVector(right, reach * side)
+        .addScaledVector(up, -halfHeight * Math.random() * 0.3);
       flightRef.current = { start, end, startedAt: now };
     }
 
