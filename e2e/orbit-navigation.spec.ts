@@ -33,6 +33,9 @@ async function expectOrbitUiHidden(page: Page): Promise<void> {
   await expectHiddenLayer(page, STOP_TRAIL);
 }
 
+// Dentro da órbita cada gesto da roda vale uma parada: espera a rolagem assentar entre gestos.
+const WHEEL_GESTURE_PAUSE_MS = 900;
+
 async function scrollToOrbitTop(page: Page): Promise<void> {
   await page.mouse.move(700, 450);
   for (
@@ -41,7 +44,7 @@ async function scrollToOrbitTop(page: Page): Promise<void> {
     attempt++
   ) {
     await page.mouse.wheel(0, -1500);
-    await page.waitForTimeout(50);
+    await page.waitForTimeout(WHEEL_GESTURE_PAUSE_MS);
   }
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 }
@@ -122,5 +125,25 @@ test.describe('orbit travel after anchor navigation', () => {
     await openHome(page);
     test.skip(!(await hasTwoOrbits(page)), NEEDS_TWO_ORBITS);
     await travelToSecondOrbit(page);
+  });
+});
+
+test.describe('orbit scrolling', () => {
+  test('a strong flick moves a single planet', async ({ page }) => {
+    await openHome(page);
+    const stops = page.locator(STOP_TRAIL).getByRole('button');
+    // O canvas só existe depois da hidratação, quando a rolagem por paradas já está ligada.
+    await page.locator('canvas').first().waitFor();
+    // Um deslize forte do trackpad: muitos eventos grandes em sequência. Saem todos de uma vez de
+    // dentro da página, porque no navegador de teste a cena 3D deixa cada quadro lento demais para
+    // espaçá-los como um trackpad de verdade.
+    await page.evaluate(() => {
+      for (let event = 0; event < 30; event++) {
+        window.dispatchEvent(new WheelEvent('wheel', { deltaY: 900, cancelable: true }));
+      }
+    });
+    await expect(stops.nth(1)).toHaveAttribute('aria-current', 'step');
+    await page.waitForTimeout(WHEEL_GESTURE_PAUSE_MS);
+    await expect(stops.nth(1)).toHaveAttribute('aria-current', 'step');
   });
 });

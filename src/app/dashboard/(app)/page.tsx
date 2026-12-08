@@ -18,8 +18,8 @@ export default async function DashboardPage() {
         <div>
           <h1 className="font-display text-title">Projetos</h1>
           <p className="mt-2 max-w-prose text-muted">
-            A ordem da lista é a ordem da vitrine. A cada 7 projetos publicados, começa uma nova
-            órbita.
+            A ordem da lista é a ordem da vitrine | A cada 7 projetos publicados, começa uma nova
+            órbita
           </p>
         </div>
         <ButtonLink href="/dashboard/new">

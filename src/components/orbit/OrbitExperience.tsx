@@ -19,6 +19,7 @@ import { ProjectSheet } from './ProjectSheet';
 import { StopTrail } from './StopTrail';
 import { type Notice, TravelNotice } from './TravelNotice';
 import { useJourneyScroll } from './useJourneyScroll';
+import { useStopStepping } from './useStopStepping';
 
 const OrbitScene = dynamic(() => import('./OrbitScene').then((module) => module.OrbitScene), {
   ssr: false,
@@ -74,6 +75,7 @@ export function OrbitExperience({ projects }: OrbitExperienceProps) {
     reducedMotion,
     handleExitChange,
   );
+  useStopStepping(sectionRef, journeyRef, lastStop, scrollToStop);
 
   useEffect(() => {
     if (!travel) return;

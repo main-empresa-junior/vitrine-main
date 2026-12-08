@@ -78,7 +78,7 @@ export function ProjectList({ projects }: ProjectListProps) {
             </h2>
             {shown.length === 0 ? (
               <p className="text-muted">
-                {isFiltering ? 'Nenhum projeto com esse nome.' : group.empty}
+                {isFiltering ? 'Nenhum projeto com esse nome' : group.empty}
               </p>
             ) : (
               <Carousel
@@ -97,7 +97,7 @@ export function ProjectList({ projects }: ProjectListProps) {
                             canMoveForward={!isFiltering && index < inGroup.length - 1}
                             isBusy={isPending}
                             onMove={(direction) =>
-                              run(() => moveProject(project.id, direction), 'Ordem atualizada.')
+                              run(() => moveProject(project.id, direction), 'Ordem atualizada')
                             }
                             onTogglePublished={() =>
                               run(
