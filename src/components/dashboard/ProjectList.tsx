@@ -6,7 +6,6 @@ import { ProjectCard } from '@/components/orbit/ProjectCard';
 import { Button } from '@/components/ui/Button';
 import { Carousel } from '@/components/ui/Carousel';
 import { Dialog } from '@/components/ui/Dialog';
-import { TextField } from '@/components/ui/TextField';
 import { useToast } from '@/components/ui/ToastProvider';
 import {
   type ActionResult,
@@ -19,6 +18,7 @@ import { normalizeForSearch } from '@/lib/utils/text';
 
 import { EmptyProjectList } from './EmptyProjectList';
 import { ProjectActions } from './ProjectActions';
+import { ProjectSearch } from './ProjectSearch';
 
 type ProjectListProps = {
   projects: readonly ShowcaseProject[];
@@ -55,16 +55,7 @@ export function ProjectList({ projects }: ProjectListProps) {
 
   return (
     <div className="flex flex-col gap-10">
-      <div className="max-w-sm">
-        <TextField
-          id="project-search"
-          label="Buscar por nome"
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          hint={isFiltering ? 'A ordem só pode ser mudada sem busca.' : undefined}
-        />
-      </div>
+      <ProjectSearch isFiltering={isFiltering} onSearch={setQuery} />
       {GROUPS.map((group) => {
         const inGroup = projects.filter((project) => project.published === group.published);
         const shown = inGroup.filter((project) =>

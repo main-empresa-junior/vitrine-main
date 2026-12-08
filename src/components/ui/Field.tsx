@@ -22,8 +22,9 @@ export const REQUIREMENT_LABELS: Record<FieldRequirement, string> = {
   publish: 'obrigatório para publicar',
 };
 
+// Em campos, o foco pinta a própria borda (com um anel interno de 1px), em vez do anel de fora.
 export const FIELD_CONTROL_CLASSES =
-  'w-full rounded-field border border-border bg-surface px-4 text-body text-foreground placeholder:text-muted aria-invalid:border-danger';
+  'w-full min-w-0 rounded-field border border-border bg-surface px-4 text-body text-foreground placeholder:text-muted focus-visible:border-focus focus-visible:ring-1 focus-visible:ring-focus focus-visible:outline-none aria-invalid:border-danger';
 
 export function fieldDescriptionIds(
   id: string,
