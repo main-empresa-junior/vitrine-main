@@ -354,6 +354,7 @@ Próximo: criar a conta do Resend com `mainej@uem.br` e definir `RESEND_API_KEY`
   na Main e se administra a equipe), edição e remoção. Migração `20261208000000` cria
   `team_members` com RLS (`is_team_admin()`) e cadastra as 2 contas que já existiam como
   administradoras, com cargo "[cargo]" para ajustar. O convite usa a chave secreta só no servidor
-  (`lib/supabase/admin.ts`), cai em `/auth/confirm` e leva a "Definir senha". Conta fora da tabela
+  (`lib/supabase/admin.ts`), cai em `/auth/confirm` (página que aceita o link padrão do Supabase,
+  com a sessão depois do `#`, e o formato com `token_hash`) e leva a "Definir senha". Conta fora da tabela
   perde o acesso na hora. Configuração do Supabase (chave, modelo do e-mail, URLs e SMTP) no README.
   Não testado com convite real: falta a chave e o SMTP.

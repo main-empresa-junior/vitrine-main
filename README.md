@@ -134,11 +134,14 @@ One-time Supabase setup:
 1. **Secret key:** in **Project Settings → API Keys**, create a secret key and set it as
    `SUPABASE_SECRET_KEY` in `.env.local` and in Vercel. It is read only by server actions, after
    checking that the person is an admin.
-2. **Invite email template:** in **Authentication → Emails → Invite user**, make the link
-   `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=invite`. The site validates it at
-   `/auth/confirm` and opens **Definir senha**.
-3. **Redirect URLs:** in **Authentication → URL Configuration**, add
-   `https://<site>/auth/confirm` (and `http://localhost:3000/auth/confirm` for development).
+2. **Invite email:** the default Supabase template works: its link returns to `/auth/confirm` with
+   the session after the `#`, which the page turns into a session and then opens **Definir senha**.
+   With custom SMTP you may change the link to
+   `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=invite`; the page accepts both.
+3. **URLs:** in **Authentication → URL Configuration**, set **Site URL** to the production address
+   and add `https://<production address>/auth/confirm` and `http://localhost:3000/auth/confirm` to
+   **Redirect URLs**. `NEXT_PUBLIC_SITE_URL` in Vercel (Production and Preview) must be the
+   production address, because invites are built from it.
 4. **SMTP:** Supabase's built-in email only reaches a few addresses per hour. Set a custom SMTP
    in **Authentication → Emails → SMTP Settings** (for example Resend's SMTP once Main has its own
    domain, or a Main mailbox) so invites reach anyone.
