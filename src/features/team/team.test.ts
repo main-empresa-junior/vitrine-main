@@ -8,13 +8,13 @@ describe('inviteSchema', () => {
     const invite = inviteSchema.parse({
       name: ' Ana Lima ',
       email: ' Ana@UEM.br ',
-      role: 'Diretoria de Projetos',
+      role: 'Diretor de Projeto',
       isAdmin: false,
     });
     expect(invite).toEqual({
       name: 'Ana Lima',
       email: 'ana@uem.br',
-      role: 'Diretoria de Projetos',
+      role: 'Diretor de Projeto',
       isAdmin: false,
     });
   });
@@ -31,9 +31,10 @@ describe('inviteSchema', () => {
 });
 
 describe('teamMemberSchema', () => {
-  it('limits the role to 60 characters', () => {
-    const result = teamMemberSchema.safeParse({ name: 'Ana', role: 'x'.repeat(61), isAdmin: true });
-    expect(result.success).toBe(false);
+  it('accepts only the roles of the list', () => {
+    const member = { name: 'Ana', isAdmin: true };
+    expect(teamMemberSchema.safeParse({ ...member, role: 'Assessor' }).success).toBe(true);
+    expect(teamMemberSchema.safeParse({ ...member, role: '[cargo]' }).success).toBe(false);
   });
 });
 

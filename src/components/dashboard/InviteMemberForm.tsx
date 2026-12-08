@@ -12,7 +12,8 @@ import { type InviteInput, inviteSchema } from '@/features/team/schema';
 
 import { TeamMemberFields } from './TeamMemberFields';
 
-const EMPTY_INVITE: InviteInput = { name: '', email: '', role: '', isAdmin: false };
+// O cargo começa sem escolha: a lista abre em "Escolha o cargo".
+const EMPTY_INVITE: Partial<InviteInput> = { name: '', email: '', isAdmin: false };
 
 export function InviteMemberForm() {
   const showToast = useToast();
@@ -26,7 +27,7 @@ export function InviteMemberForm() {
     startTransition(async () => {
       const result = await inviteTeamMember(values);
       if (result.ok) {
-        showToast(`Convite enviado para ${values.email}.`, 'success');
+        showToast(`Convite enviado para ${values.email}`, 'success');
         form.reset(EMPTY_INVITE);
       } else {
         showToast(result.error, 'error');

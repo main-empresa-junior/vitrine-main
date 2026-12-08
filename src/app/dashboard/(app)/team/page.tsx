@@ -16,11 +16,14 @@ export default async function TeamPage() {
       <div>
         <h1 className="font-display text-title">Equipe</h1>
         <p className="mt-2 max-w-prose text-muted">
-          Quem pode entrar no painel. A pessoa convidada recebe um e-mail para criar a própria
-          senha; administradores também cuidam da equipe.
+          Quem pode entrar no painel | A pessoa convidada recebe um e-mail para criar a própria
+          senha | Administradores também cuidam da equipe
         </p>
       </div>
-      <section aria-labelledby="invite-title" className="flex max-w-2xl flex-col gap-4">
+      <section
+        aria-labelledby="invite-title"
+        className="mx-auto flex w-full max-w-2xl flex-col gap-4"
+      >
         <h2 id="invite-title" className="font-display text-heading">
           Convidar pessoa
         </h2>

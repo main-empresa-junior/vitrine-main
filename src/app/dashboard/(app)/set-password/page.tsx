@@ -11,7 +11,7 @@ export default function SetPasswordPage() {
       <div>
         <h1 className="font-display text-title">Definir senha</h1>
         <p className="mt-2 text-muted">
-          Escolha a senha que você vai usar para entrar no painel da Main.
+          Escolha a senha que você vai usar para entrar no painel da Main
         </p>
       </div>
       <SetPasswordForm />

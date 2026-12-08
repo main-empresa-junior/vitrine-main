@@ -3,8 +3,14 @@
 import { useFormContext } from 'react-hook-form';
 
 import { Checkbox } from '@/components/ui/Checkbox';
+import { Select } from '@/components/ui/Select';
 import { TextField } from '@/components/ui/TextField';
-import { TEAM_LIMITS, type TeamMemberInput } from '@/features/team/schema';
+import { TEAM_LIMITS, TEAM_ROLES, type TeamMemberInput } from '@/features/team/schema';
+
+const ROLE_OPTIONS = [
+  { value: '', label: 'Escolha o cargo' },
+  ...TEAM_ROLES.map((role) => ({ value: role, label: role })),
+];
 
 type TeamMemberFieldsProps = {
   idPrefix: string;
@@ -28,20 +34,15 @@ export function TeamMemberFields({ idPrefix }: TeamMemberFieldsProps) {
         error={errors.name?.message}
         {...register('name')}
       />
-      <TextField
+      <Select
         id={`${idPrefix}-role`}
         label="Cargo na Main"
         requirement="always"
-        placeholder="Ex.: Diretoria de Projetos"
-        maxLength={TEAM_LIMITS.role}
+        options={ROLE_OPTIONS}
         error={errors.role?.message}
         {...register('role')}
       />
-      <Checkbox
-        id={`${idPrefix}-admin`}
-        label="Administra a equipe (pode convidar, editar e remover pessoas)"
-        {...register('isAdmin')}
-      />
+      <Checkbox id={`${idPrefix}-admin`} label="Administrador" {...register('isAdmin')} />
     </>
   );
 }

@@ -11,7 +11,7 @@ import { Icon } from '@/components/ui/Icon';
 import { useToast } from '@/components/ui/ToastProvider';
 import { updateTeamMember } from '@/features/team/actions';
 import type { TeamMemberRow } from '@/features/team/queries';
-import { type TeamMemberInput, teamMemberSchema } from '@/features/team/schema';
+import { isTeamRole, type TeamMemberInput, teamMemberSchema } from '@/features/team/schema';
 
 import { RemoveMemberButton } from './RemoveMemberButton';
 import { TeamMemberFields } from './TeamMemberFields';
@@ -27,13 +27,17 @@ export function TeamMemberCard({ member, isSelf }: TeamMemberCardProps) {
   const [isPending, startTransition] = useTransition();
   const form = useForm<TeamMemberInput>({
     resolver: zodResolver(teamMemberSchema),
-    defaultValues: { name: member.name, role: member.role, isAdmin: member.is_admin },
+    defaultValues: {
+      name: member.name,
+      isAdmin: member.is_admin,
+      ...(isTeamRole(member.role) && { role: member.role }),
+    },
   });
 
   const save = form.handleSubmit((values) => {
     startTransition(async () => {
       const result = await updateTeamMember(member.id, values);
-      showToast(result.ok ? 'Dados atualizados.' : result.error, result.ok ? 'success' : 'error');
+      showToast(result.ok ? 'Dados atualizados' : result.error, result.ok ? 'success' : 'error');
       if (result.ok) setIsEditing(false);
     });
   });

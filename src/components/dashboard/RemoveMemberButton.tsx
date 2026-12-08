@@ -23,7 +23,7 @@ export function RemoveMemberButton({ id, name }: RemoveMemberButtonProps) {
     startTransition(async () => {
       const result = await removeTeamMember(id);
       showToast(
-        result.ok ? `${name} saiu da equipe.` : result.error,
+        result.ok ? `${name} saiu da equipe` : result.error,
         result.ok ? 'success' : 'error',
       );
     });
@@ -44,7 +44,7 @@ export function RemoveMemberButton({ id, name }: RemoveMemberButtonProps) {
         open={isConfirming}
         onClose={() => setIsConfirming(false)}
         title={`Remover ${name}?`}
-        description="A conta é apagada e a pessoa perde o acesso ao painel na hora. Para voltar, é preciso um novo convite."
+        description="A conta é apagada e a pessoa perde o acesso ao painel na hora | Para voltar, é preciso um novo convite"
         actions={
           <>
             <Button variant="secondary" onClick={() => setIsConfirming(false)}>

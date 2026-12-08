@@ -34,7 +34,7 @@ export function SetPasswordForm() {
         type="password"
         autoComplete="new-password"
         requirement="always"
-        hint={`Pelo menos ${MIN_PASSWORD_LENGTH} caracteres.`}
+        hint={`Pelo menos ${MIN_PASSWORD_LENGTH} caracteres`}
         error={errors.password?.message}
         {...register('password')}
       />
