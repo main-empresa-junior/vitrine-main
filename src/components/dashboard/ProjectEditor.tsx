@@ -7,6 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/Button';
 import { collectFormIssues, type FormIssue } from '@/components/ui/form-issues';
 import { FormIssueList } from '@/components/ui/FormIssueList';
+import { RequiredLegend } from '@/components/ui/RequiredLegend';
 import { useToast } from '@/components/ui/ToastProvider';
 import { saveProject } from '@/features/projects/actions';
 import {
@@ -102,6 +103,9 @@ export function ProjectEditor({ initialValues, projectId }: ProjectEditorProps) 
               issues={issues.items}
             />
           )}
+          <RequiredLegend>
+            Obrigatório para publicar (nome e endereço, também para o rascunho)
+          </RequiredLegend>
           <InfoSection isEditing={Boolean(projectId)} />
           <TeamSection />
           <FeaturesSection />

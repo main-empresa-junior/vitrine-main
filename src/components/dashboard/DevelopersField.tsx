@@ -5,6 +5,7 @@ import { useFieldArray, useFormContext, useWatch } from 'react-hook-form';
 import { Button } from '@/components/ui/Button';
 import { FieldError } from '@/components/ui/FieldError';
 import { Icon } from '@/components/ui/Icon';
+import { RequiredMark } from '@/components/ui/RequiredMark';
 import { TextField } from '@/components/ui/TextField';
 import { DEVELOPER_LINK_LABELS, developerLinkKind } from '@/features/projects/developer-link';
 import { type ProjectFormValues, TEXT_LIMITS } from '@/features/projects/schema';
@@ -27,7 +28,7 @@ export function DevelopersField() {
     <fieldset id="developers-section" tabIndex={-1} className="flex flex-col gap-3">
       <legend className="text-small font-semibold">
         Desenvolvedores
-        <span className="font-normal text-muted"> (obrigatório para publicar)</span>
+        <RequiredMark requirement="publish" />
       </legend>
       {fields.length > 0 && (
         <ol className="flex flex-col gap-3">

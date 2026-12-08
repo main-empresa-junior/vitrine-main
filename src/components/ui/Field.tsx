@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
 
 import { FieldError } from './FieldError';
+import { type FieldRequirement, RequiredMark } from './RequiredMark';
+
+export type { FieldRequirement };
 
 type FieldProps = {
   id: string;
@@ -13,14 +16,6 @@ type FieldProps = {
 };
 
 export type CharacterCount = { value: number; max: number };
-
-// "always": o formulário não envia sem o campo; "publish": só a publicação exige.
-export type FieldRequirement = 'always' | 'publish';
-
-export const REQUIREMENT_LABELS: Record<FieldRequirement, string> = {
-  always: 'obrigatório',
-  publish: 'obrigatório para publicar',
-};
 
 // Em campos, o foco pinta a própria borda (com um anel interno de 1px), em vez do anel de fora.
 export const FIELD_CONTROL_CLASSES =
@@ -44,9 +39,7 @@ export function Field({ id, label, error, hint, count, requirement, children }: 
       <div className="flex items-baseline justify-between gap-3">
         <label htmlFor={id} className="text-small font-semibold">
           {label}
-          {requirement && (
-            <span className="font-normal text-muted"> ({REQUIREMENT_LABELS[requirement]})</span>
-          )}
+          {requirement && <RequiredMark requirement={requirement} />}
         </label>
         {count && <FieldCount id={`${id}-count`} count={count} />}
       </div>

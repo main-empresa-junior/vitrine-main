@@ -1,7 +1,7 @@
 import type { InputHTMLAttributes, Ref } from 'react';
 
-import { type FieldRequirement, REQUIREMENT_LABELS } from './Field';
 import { FieldError } from './FieldError';
+import { type FieldRequirement, RequiredMark } from './RequiredMark';
 
 export type RadioOption<T extends string> = {
   value: T;
@@ -40,9 +40,7 @@ export function RadioGroup<T extends string>({
     >
       <legend className="mb-2 text-small font-semibold">
         {legend}
-        {requirement && (
-          <span className="font-normal text-muted"> ({REQUIREMENT_LABELS[requirement]})</span>
-        )}
+        {requirement && <RequiredMark requirement={requirement} />}
       </legend>
       <div className="grid gap-2 sm:grid-cols-3">
         {options.map((option) => {

@@ -7,6 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/Button';
 import { collectFormIssues, type FormIssue } from '@/components/ui/form-issues';
 import { FormIssueList } from '@/components/ui/FormIssueList';
+import { RequiredLegend } from '@/components/ui/RequiredLegend';
 import {
   submitProjectRequest,
   type SubmitRequestResult,
@@ -108,6 +109,7 @@ export function RequestForm() {
           issues={summary}
         />
       )}
+      <RequiredLegend>Campos obrigatórios</RequiredLegend>
       <RequestFields form={form} />
       {/* Armadilha para robôs: escondida de pessoas e de leitores de tela. */}
       <div aria-hidden="true" className="sr-only">
