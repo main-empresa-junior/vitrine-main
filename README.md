@@ -54,6 +54,7 @@ privacy page.
 | -------------------------------------- | ------------------------------------------------------------- |
 | `NEXT_PUBLIC_SUPABASE_URL`             | Supabase project URL                                          |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable (anon) key                               |
+| `SUPABASE_SECRET_KEY`                  | Server-only secret key, used only to invite and remove people |
 | `NEXT_PUBLIC_CONTACT_EMAIL`            | Main contact email, used by Orbi's question button and footer |
 | `NEXT_PUBLIC_SITE_URL`                 | Public URL of the site, used for metadata, sitemap and robots |
 | `PROJECT_REQUEST_EMAIL_TO`             | Where each new project request is emailed (`mainej@uem.br`)   |
@@ -120,6 +121,27 @@ npx supabase link --project-ref <project-ref>
 npx supabase db push --remote   # applies the migrations
 npm run db:types                # regenerates the TypeScript types
 ```
+
+## Team accounts
+
+Admins invite people at **Painel → Equipe** with name, email, role at Main and whether they also
+administer the team. Everyone else never sees that tab, and the database enforces it too
+(`team_members` RLS with `is_team_admin()`). The `team_members` table is the list of who may enter
+the dashboard: removing someone deletes the account and blocks access on the next request.
+
+One-time Supabase setup:
+
+1. **Secret key:** in **Project Settings → API Keys**, create a secret key and set it as
+   `SUPABASE_SECRET_KEY` in `.env.local` and in Vercel. It is read only by server actions, after
+   checking that the person is an admin.
+2. **Invite email template:** in **Authentication → Emails → Invite user**, make the link
+   `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=invite`. The site validates it at
+   `/auth/confirm` and opens **Definir senha**.
+3. **Redirect URLs:** in **Authentication → URL Configuration**, add
+   `https://<site>/auth/confirm` (and `http://localhost:3000/auth/confirm` for development).
+4. **SMTP:** Supabase's built-in email only reaches a few addresses per hour. Set a custom SMTP
+   in **Authentication → Emails → SMTP Settings** (for example Resend's SMTP once Main has its own
+   domain, or a Main mailbox) so invites reach anyone.
 
 ## Creating the first account
 
