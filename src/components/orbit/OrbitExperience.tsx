@@ -16,9 +16,11 @@ import type { JourneyState, Travel } from './journey';
 import { JourneyIntro } from './JourneyIntro';
 import { OrbitSwitcher, projectCountLabel } from './OrbitSwitcher';
 import { ProjectSheet } from './ProjectSheet';
+import { SceneLoadingCover } from './SceneLoadingCover';
 import { StopTrail } from './StopTrail';
 import { type Notice, TravelNotice } from './TravelNotice';
 import { useJourneyScroll } from './useJourneyScroll';
+import { useSceneReady } from './useSceneReady';
 import { useStopStepping } from './useStopStepping';
 
 const OrbitScene = dynamic(() => import('./OrbitScene').then((module) => module.OrbitScene), {
@@ -56,6 +58,7 @@ export function OrbitExperience({ projects }: OrbitExperienceProps) {
   const isOrbitActive = useIsVisible(sectionRef, ORBIT_ACTIVE_MARGIN);
   const reducedMotion = useReducedMotion();
   const hasWebGL = useSupportsWebGL();
+  const [isSceneReady, markSceneReady] = useSceneReady();
 
   const orbit = orbits[orbitIndex] ?? [];
   const activeProject = activeStop !== null && activeStop > 0 ? orbit[activeStop - 1] : undefined;
@@ -169,7 +172,9 @@ export function OrbitExperience({ projects }: OrbitExperienceProps) {
         onStopChange={setActiveStop}
         onTravelEnd={handleTravelEnd}
         onVeilChange={handleVeilChange}
+        onReady={markSceneReady}
       />
+      <SceneLoadingCover isActive={!isSceneReady} />
       <div
         ref={dimRef}
         aria-hidden="true"

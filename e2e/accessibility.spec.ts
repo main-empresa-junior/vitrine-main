@@ -64,7 +64,7 @@ for (const width of WIDTHS) {
             await applyPreferences(page, preferences);
             if (check.needsLogin) await signIn(page);
             await check.open(page);
-            await expect(page.locator('main')).toBeVisible();
+            await expect(page.locator('#conteudo')).toBeVisible();
             await expectNoAxeViolations(page);
           });
         }
@@ -80,7 +80,7 @@ test.describe('reflow at 320px', () => {
   for (const check of PAGES.filter((item) => !item.needsLogin)) {
     test(`${check.name} has no horizontal scroll`, async ({ page }) => {
       await check.open(page);
-      await expect(page.locator('main')).toBeVisible();
+      await expect(page.locator('#conteudo')).toBeVisible();
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );

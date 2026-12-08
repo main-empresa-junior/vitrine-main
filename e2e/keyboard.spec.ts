@@ -47,19 +47,25 @@ async function tabThrough(page: Page, key: 'Tab' | 'Shift+Tab', until: string) {
   throw new Error(`"${until}" não foi alcançado com ${key}: ${visited.join(' → ')}`);
 }
 
+// A home só aparece quando a cena 3D fica pronta; antes disso não há o que focar.
+async function openHome(page: Page) {
+  await page.goto('/');
+  await expect(page.locator('#conteudo')).toBeVisible();
+}
+
 test.describe('keyboard only', () => {
   test('the skip link comes first and jumps to the content', async ({ page }) => {
-    await page.goto('/');
+    await openHome(page);
     await page.keyboard.press('Tab');
     const skipLink = page.getByRole('link', { name: 'Pular para o conteúdo' });
     await expect(skipLink).toBeFocused();
     await expect(skipLink).toBeInViewport();
     await page.keyboard.press('Enter');
-    await expect(page.locator('main')).toBeFocused();
+    await expect(page.locator('#conteudo')).toBeFocused();
   });
 
   test('walks the whole home with Tab and back with Shift+Tab', async ({ page }) => {
-    await page.goto('/');
+    await openHome(page);
     const forward = await tabThrough(page, 'Tab', 'Tirar uma dúvida com o Orbi');
     expect(forward.join(' ')).toContain('Visão da órbita');
     await tabThrough(page, 'Shift+Tab', 'Pular para o conteúdo');
@@ -67,7 +73,7 @@ test.describe('keyboard only', () => {
 
   test('moves between planets and orbits', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/');
+    await openHome(page);
     const stops = page.locator('ol[aria-label="Paradas desta órbita"]').getByRole('button');
     await tabThrough(page, 'Tab', 'Visão da órbita');
 
@@ -90,7 +96,7 @@ test.describe('keyboard only', () => {
   });
 
   test('uses the Orbi chat', async ({ page }) => {
-    await page.goto('/');
+    await openHome(page);
     await tabThrough(page, 'Tab', 'Tirar uma dúvida com o Orbi');
     await page.keyboard.press('Enter');
     const chat = page.getByRole('dialog', { name: 'Converse com o Orbi' });
@@ -105,7 +111,7 @@ test.describe('keyboard only', () => {
 
   test('uses the mobile menu and keeps focus inside it', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/');
+    await openHome(page);
     await page.getByRole('button', { name: 'Abrir menu' }).focus();
     await page.keyboard.press('Enter');
     const menu = page.getByRole('dialog', { name: 'Menu' });
