@@ -55,6 +55,7 @@ export function ChatPanel({ id, isLeaving, onClose, onLeaveForSection }: ChatPan
     <section
       id={id}
       role="dialog"
+      data-own-scroll
       aria-labelledby={titleId}
       inert={isLeaving}
       className={cn(

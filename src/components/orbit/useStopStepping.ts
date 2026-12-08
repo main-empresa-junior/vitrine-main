@@ -14,6 +14,13 @@ import {
 // Tolerância para a barra de endereço do celular, que muda a altura da janela ao rolar.
 const VIEWPORT_TOLERANCE_PX = 2;
 
+// Painéis com rolagem própria (chat do Orbi, menu, diálogos) rolam por conta deles.
+const OWN_SCROLL_SELECTOR = 'dialog, [data-own-scroll]';
+
+function startsInOwnScroll(event: Event): boolean {
+  return event.target instanceof Element && event.target.closest(OWN_SCROLL_SELECTOR) !== null;
+}
+
 function stageCoversViewport(section: HTMLElement): boolean {
   const box = section.getBoundingClientRect();
   return (
@@ -39,7 +46,7 @@ export function useStopStepping(
 
     function handleWheel(event: WheelEvent) {
       // Ctrl + roda é zoom da página.
-      if (event.ctrlKey || !isSteppingActive()) return;
+      if (event.ctrlKey || startsInOwnScroll(event) || !isSteppingActive()) return;
       const decision = decideWheel(
         wheel,
         event.deltaY,
@@ -53,7 +60,10 @@ export function useStopStepping(
     }
 
     function handleTouchStart(event: TouchEvent) {
-      touchStartY = isSteppingActive() ? (event.touches[0]?.clientY ?? null) : null;
+      touchStartY =
+        !startsInOwnScroll(event) && isSteppingActive()
+          ? (event.touches[0]?.clientY ?? null)
+          : null;
     }
 
     function handleTouchMove(event: TouchEvent) {
