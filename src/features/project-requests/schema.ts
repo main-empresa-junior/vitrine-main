@@ -52,7 +52,8 @@ export const projectRequestSchema = z
       )
       .max(REQUEST_LIMITS.descriptionMax, `Use até ${REQUEST_LIMITS.descriptionMax} caracteres.`),
     platform: z.enum(PLATFORMS, { error: 'Escolha onde o sistema deve funcionar.' }),
-    email: z.email('Informe um e-mail válido, como nome@exemplo.com.').trim(),
+    // Tira os espaços antes de validar: e-mail colado com espaço no fim é comum.
+    email: z.string().trim().pipe(z.email('Informe um e-mail válido, como nome@exemplo.com.')),
     // O campo mostra a máscara; o que vale são só os dígitos.
     phone: z
       .string()

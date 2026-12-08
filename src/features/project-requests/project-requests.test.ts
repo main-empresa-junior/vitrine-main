@@ -27,6 +27,12 @@ function issuesFor(input: ProjectRequestInput): Record<string, string> {
 }
 
 describe('projectRequestSchema', () => {
+  it('accepts an e-mail pasted with spaces around it', () => {
+    expect(projectRequestSchema.parse({ ...VALID, email: ' contato@padaria.com.br ' }).email).toBe(
+      'contato@padaria.com.br',
+    );
+  });
+
   it('accepts a complete request and keeps only phone digits', () => {
     const result = projectRequestSchema.parse({ ...VALID, phone: '(44) 99876-5432' });
     expect(result.phone).toBe('44998765432');
