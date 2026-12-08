@@ -139,7 +139,7 @@ export function OrbitExperience({ projects }: OrbitExperienceProps) {
         <div className="relative">
           <h1 className="font-display text-display">Projetos em órbita</h1>
           <p className="mt-5 max-w-prose text-lead text-muted">
-            Seu navegador não conseguiu mostrar a cena 3D. Os projetos estão na lista abaixo.
+            Seu navegador não conseguiu mostrar a cena 3D | Os projetos estão na lista abaixo
           </p>
         </div>
       </section>
@@ -201,7 +201,7 @@ export function OrbitExperience({ projects }: OrbitExperienceProps) {
         >
           <p aria-live="polite" className="sr-only">
             {activeProject
-              ? `Em destaque: ${activeProject.name}, planeta ${activeStop} de ${lastStop} da órbita ${orbitIndex + 1}.`
+              ? `Em destaque: ${activeProject.name}, planeta ${activeStop} de ${lastStop} da órbita ${orbitIndex + 1}`
               : ''}
           </p>
           <div

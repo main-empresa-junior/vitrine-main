@@ -38,7 +38,7 @@ export function AllProjects({ projects }: AllProjectsProps) {
       <FadeIn>
         <SectionTitle id="all-projects-title">Todos os projetos</SectionTitle>
         <p className="mt-3 max-w-prose text-lead text-muted">
-          Para quem quer achar um projeto sem viajar pelas órbitas.
+          Para quem quer achar um projeto sem viajar pelas órbitas
         </p>
         <div role="group" aria-label="Filtrar por tipo" className="mt-8 flex flex-wrap gap-2">
           {FILTERS.map((option) => (
@@ -62,7 +62,7 @@ export function AllProjects({ projects }: AllProjectsProps) {
           {visible.length === 1 ? '1 projeto encontrado' : `${visible.length} projetos encontrados`}
         </p>
         {visible.length === 0 ? (
-          <p className="mt-8 text-muted">Nenhum projeto desse tipo ainda.</p>
+          <p className="mt-8 text-muted">Nenhum projeto desse tipo ainda</p>
         ) : (
           <div className="mt-8">
             <Carousel

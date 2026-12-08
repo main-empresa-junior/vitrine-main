@@ -24,7 +24,7 @@ export function FeaturesSection() {
     <FormSection
       id="features-section"
       title="Funcionalidades"
-      description="O que o projeto faz, na ordem em que aparece."
+      description="O que o projeto faz, na ordem em que aparece"
     >
       {fields.length > 0 && (
         <ol className="flex flex-col gap-4">

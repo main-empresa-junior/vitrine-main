@@ -16,7 +16,7 @@ export type SignInResult = { error: string } | undefined;
 export async function signIn(input: SignInInput, next?: string): Promise<SignInResult> {
   const parsed = signInSchema.safeParse(input);
   if (!parsed.success) {
-    return { error: 'Confira o e-mail e a senha.' };
+    return { error: 'Confira o e-mail e a senha' };
   }
 
   const supabase = await createClient();
@@ -24,7 +24,7 @@ export async function signIn(input: SignInInput, next?: string): Promise<SignInR
 
   if (error) {
     // Mesma mensagem para e-mail ou senha errados, para não revelar quais contas existem.
-    return { error: 'E-mail ou senha incorretos.' };
+    return { error: 'E-mail ou senha incorretos' };
   }
 
   redirect(getSafeDashboardPath(next));

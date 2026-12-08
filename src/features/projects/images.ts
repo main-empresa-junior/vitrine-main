@@ -23,10 +23,10 @@ export type ImageCheck = { ok: true; path: string } | { ok: false; error: string
 // O bucket também limita tipo e tamanho; a checagem aqui só dá a mensagem antes do envio.
 export function checkImageFile(file: File): ImageCheck {
   if (!isAcceptedType(file.type)) {
-    return { ok: false, error: `${file.name}: use PNG, JPG, WebP ou AVIF.` };
+    return { ok: false, error: `${file.name}: use PNG, JPG, WebP ou AVIF` };
   }
   if (file.size > MAX_IMAGE_BYTES) {
-    return { ok: false, error: `${file.name}: a imagem passa de 5 MB.` };
+    return { ok: false, error: `${file.name}: a imagem passa de 5 MB` };
   }
   return { ok: true, path: `${crypto.randomUUID()}.${EXTENSIONS[file.type]}` };
 }

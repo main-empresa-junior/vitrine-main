@@ -31,7 +31,7 @@ export function PlanetSuggestionControls() {
     setBeforeSuggestion({ texture, hasRing, palette });
     apply(suggestionToPlanetFields(suggestion));
     setAnnouncement(
-      `Nova sugestão: planeta ${TEXTURE_DESCRIPTIONS[suggestion.texture]}${suggestion.hasRing ? ' com anel' : ''}.`,
+      `Nova sugestão: planeta ${TEXTURE_DESCRIPTIONS[suggestion.texture]}${suggestion.hasRing ? ' com anel' : ''}`,
     );
   }
 
@@ -39,7 +39,7 @@ export function PlanetSuggestionControls() {
     if (!beforeSuggestion) return;
     apply(beforeSuggestion);
     setBeforeSuggestion(null);
-    setAnnouncement('Sugestão desfeita: o planeta voltou ao que era.');
+    setAnnouncement('Sugestão desfeita: o planeta voltou ao que era');
   }
 
   return (

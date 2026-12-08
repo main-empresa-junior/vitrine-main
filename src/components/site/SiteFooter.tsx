@@ -16,7 +16,7 @@ export function SiteFooter() {
           <h2 id="contact-title" tabIndex={-1} className="font-display text-heading">
             Contato
           </h2>
-          <p className="text-muted">Tem um projeto em mente? Conte para a gente.</p>
+          <p className="text-muted">Tem um projeto em mente? Conte para a gente</p>
           <ButtonLink href={REQUEST_PROJECT_PATH}>Solicitar projeto</ButtonLink>
         </div>
         <>

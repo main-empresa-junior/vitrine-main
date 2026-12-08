@@ -25,8 +25,8 @@ type ProjectListProps = {
 };
 
 const GROUPS = [
-  { published: true, title: 'Publicados', empty: 'Nenhum projeto publicado.' },
-  { published: false, title: 'Rascunhos', empty: 'Nenhum rascunho.' },
+  { published: true, title: 'Publicados', empty: 'Nenhum projeto publicado' },
+  { published: false, title: 'Rascunhos', empty: 'Nenhum rascunho' },
 ] as const;
 
 export function ProjectList({ projects }: ProjectListProps) {
@@ -48,7 +48,7 @@ export function ProjectList({ projects }: ProjectListProps) {
     if (!pendingDelete) return;
     const { id, name } = pendingDelete;
     setPendingDelete(null);
-    run(() => deleteProject(id), `${name} foi excluído.`);
+    run(() => deleteProject(id), `${name} foi excluído`);
   }
 
   if (projects.length === 0) return <EmptyProjectList />;
@@ -94,8 +94,8 @@ export function ProjectList({ projects }: ProjectListProps) {
                               run(
                                 () => setProjectPublished(project.id, !project.published),
                                 project.published
-                                  ? `${project.name} virou rascunho.`
-                                  : `${project.name} foi publicado.`,
+                                  ? `${project.name} virou rascunho`
+                                  : `${project.name} foi publicado`,
                               )
                             }
                             onDelete={() => setPendingDelete(project)}
@@ -116,7 +116,7 @@ export function ProjectList({ projects }: ProjectListProps) {
         title="Excluir projeto?"
         description={
           pendingDelete
-            ? `${pendingDelete.name} e as telas dele serão apagados de vez. Isso não pode ser desfeito.`
+            ? `${pendingDelete.name} e as telas dele serão apagados de vez | Isso não pode ser desfeito`
             : undefined
         }
         actions={

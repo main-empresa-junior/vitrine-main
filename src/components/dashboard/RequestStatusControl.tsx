@@ -29,7 +29,7 @@ export function RequestStatusControl({ id, status }: RequestStatusControlProps) 
     startTransition(async () => {
       const result = await updateRequestStatus(id, next);
       showToast(
-        result.ok ? 'Status do pedido atualizado.' : 'Não foi possível mudar o status.',
+        result.ok ? 'Status do pedido atualizado' : 'Não foi possível mudar o status',
         result.ok ? 'success' : 'error',
       );
     });

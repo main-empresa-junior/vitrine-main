@@ -36,7 +36,7 @@ export function RequestConfirmation({ contactPreference }: RequestConfirmationPr
       <OrbiSpeaking>
         <p>
           Recebemos seu pedido! Vamos entrar em contato em breve pelo{' '}
-          {CONTACT_CHANNEL[contactPreference]}.
+          {CONTACT_CHANNEL[contactPreference]}
         </p>
       </OrbiSpeaking>
       <div className="flex flex-wrap justify-center gap-3">

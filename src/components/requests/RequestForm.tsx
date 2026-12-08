@@ -34,11 +34,11 @@ const DEFAULT_VALUES: Partial<ProjectRequestInput> = {
 };
 
 const SERVER_ERRORS: Record<Exclude<SubmitRequestResult['status'], 'sent'>, string> = {
-  invalid: 'Alguma informação não pôde ser aceita. Confira os campos e envie de novo.',
+  invalid: 'Alguma informação não pôde ser aceita | Confira os campos e envie de novo',
   rate_limited:
-    'Recebemos vários pedidos daqui em pouco tempo. Espere alguns minutos e envie de novo.',
-  verification_failed: 'Não foi possível confirmar que você não é um robô. Tente de novo.',
-  error: 'Não foi possível enviar agora. Seus dados continuam aqui; tente de novo em instantes.',
+    'Recebemos vários pedidos daqui em pouco tempo | Espere alguns minutos e envie de novo',
+  verification_failed: 'Não foi possível confirmar que você não é um robô | Tente de novo',
+  error: 'Não foi possível enviar agora | Seus dados continuam aqui, tente de novo em instantes',
 };
 
 const TURNSTILE_FIELD = 'cf-turnstile-response';

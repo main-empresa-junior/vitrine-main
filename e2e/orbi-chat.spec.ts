@@ -47,7 +47,7 @@ test.describe('Orbi chat', () => {
     await chat.getByRole('button', { name: 'Entrar em contato' }).click();
 
     await expect(
-      chat.getByText('Claro! Você pode falar com a gente pelo e-mail abaixo.'),
+      chat.getByText('Claro! Você pode falar com a gente pelo e-mail abaixo'),
     ).toBeVisible();
     await expect(chat.getByRole('link', { name: 'Escrever e-mail' })).toHaveAttribute(
       'href',

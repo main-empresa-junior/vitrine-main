@@ -18,7 +18,7 @@ type TagInputProps = {
 
 const ADD_KEYS = new Set(['Enter', ',']);
 
-const DEFAULT_HINT = 'Tecle Enter ou vírgula para adicionar.';
+const DEFAULT_HINT = 'Tecle Enter ou vírgula para adicionar';
 
 export function TagInput({
   id,

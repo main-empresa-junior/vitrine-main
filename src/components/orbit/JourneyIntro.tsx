@@ -12,7 +12,7 @@ export function JourneyIntro({ ref }: JourneyIntroProps) {
     >
       <h1 className="font-display text-display">Projetos em órbita</h1>
       <p className="mt-5 max-w-prose text-lead text-muted">
-        Cada planeta é um projeto que a Main colocou no ar. Role para viajar até cada um deles.
+        Cada planeta é um projeto que a Main colocou no ar | Role para viajar até cada um deles
       </p>
       <p className="mt-7 inline-flex items-center gap-3 text-small text-muted">
         <svg

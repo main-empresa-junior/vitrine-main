@@ -48,7 +48,7 @@ export default async function LoginPage({ searchParams }: PageProps<'/dashboard/
           </Link>
           <h1 className="mt-8 font-display text-title">Área da equipe</h1>
           <p className="mt-2 mb-7 text-muted">
-            Entre para cadastrar e editar os projetos da vitrine.
+            Entre para cadastrar e editar os projetos da vitrine
           </p>
           {signOutReason.success && (
             <p

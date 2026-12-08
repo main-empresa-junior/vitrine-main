@@ -30,7 +30,7 @@ export function ContactCard({ isDisabled, onFollow }: ContactCardProps) {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
       showToast('E-mail copiado', 'success');
     } catch {
-      showToast('Não foi possível copiar. O e-mail é ' + CONTACT_EMAIL, 'error');
+      showToast('Não foi possível copiar | O e-mail é ' + CONTACT_EMAIL, 'error');
     }
   }
 

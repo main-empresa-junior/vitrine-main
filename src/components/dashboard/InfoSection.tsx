@@ -36,7 +36,7 @@ export function InfoSection({ isEditing }: InfoSectionProps) {
   const [isSlugLocked, setIsSlugLocked] = useState(isEditing);
 
   return (
-    <FormSection title="Informações" description="O que aparece na ficha e na página do projeto.">
+    <FormSection title="Informações" description="O que aparece na ficha e na página do projeto">
       <TextField
         id="name"
         maxLength={TEXT_LIMITS.name}
@@ -54,7 +54,7 @@ export function InfoSection({ isEditing }: InfoSectionProps) {
         id="slug"
         label="Endereço"
         requirement="always"
-        hint="Aparece em /projects/endereço. Gerado do nome; pode ser editado."
+        hint="Aparece em /projects/endereço | Gerado do nome, pode ser editado"
         error={errors.slug?.message}
         {...register('slug', { onChange: () => setIsSlugLocked(true) })}
       />
@@ -88,7 +88,7 @@ export function InfoSection({ isEditing }: InfoSectionProps) {
         count={{ value: summary.length, max: TEXT_LIMITS.summary }}
         label="Resumo"
         requirement="publish"
-        hint="Uma linha sobre o que o projeto faz."
+        hint="Uma linha sobre o que o projeto faz"
         error={errors.summary?.message}
         {...register('summary')}
       />

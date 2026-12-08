@@ -40,7 +40,7 @@ describe('projectRequestSchema', () => {
 
   it('requires the phone only when the person prefers a call', () => {
     expect(issuesFor({ ...VALID, contactPreference: 'phone' })).toEqual({
-      phone: 'Informe o telefone, já que você prefere contato por telefone.',
+      phone: 'Informe o telefone, já que você prefere contato por telefone',
     });
     expect(issuesFor({ ...VALID, contactPreference: 'phone', phone: '4430112233' })).toEqual({});
   });
@@ -54,7 +54,7 @@ describe('projectRequestSchema', () => {
     const today = todayInBrazil();
     expect(issuesFor({ ...VALID, deadline: today })).toEqual({});
     expect(issuesFor({ ...VALID, deadline: '2020-01-01' })).toEqual({
-      deadline: 'Escolha uma data a partir de hoje.',
+      deadline: 'Escolha uma data a partir de hoje',
     });
   });
 

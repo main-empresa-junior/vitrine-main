@@ -66,7 +66,7 @@ export function DevelopersField() {
                       type="url"
                       inputMode="url"
                       placeholder="https://github.com/usuario"
-                      hint="GitHub, LinkedIn ou outro site; o tipo é reconhecido pelo endereço."
+                      hint="GitHub, LinkedIn ou outro site | O tipo é reconhecido pelo endereço"
                       error={errors.developers?.[index]?.url?.message}
                       {...register(`developers.${index}.url`)}
                     />

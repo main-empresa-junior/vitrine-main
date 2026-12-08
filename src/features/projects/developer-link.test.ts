@@ -38,7 +38,7 @@ describe('developerSchema', () => {
     const result = developerSchema.safeParse({ name: 'Ana', url: 'http://ana.dev' });
     expect(result.success).toBe(false);
     expect(result.error?.issues[0]?.message).toBe(
-      'Use o endereço completo, começando com https://.',
+      'Use o endereço completo, começando com https://',
     );
   });
 });

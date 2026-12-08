@@ -83,7 +83,7 @@ export function SessionGuard() {
       title="Sua sessão vai expirar por inatividade"
       description={
         state.kind === 'warning'
-          ? `Sem atividade, você será desconectado em ${formatCountdown(state.remainingMs)}.`
+          ? `Sem atividade, você será desconectado em ${formatCountdown(state.remainingMs)}`
           : undefined
       }
       actions={

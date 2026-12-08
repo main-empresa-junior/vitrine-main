@@ -27,17 +27,17 @@ const PLATFORM_OPTIONS: readonly RadioOption<Platform>[] = [
   {
     value: 'web',
     label: PLATFORM_LABELS.web,
-    description: 'Abre no navegador, no computador e no celular.',
+    description: 'Abre no navegador, no computador e no celular',
   },
   {
     value: 'mobile',
     label: PLATFORM_LABELS.mobile,
-    description: 'Aplicativo instalado no celular, Android ou iPhone.',
+    description: 'Aplicativo instalado no celular, Android ou iPhone',
   },
   {
     value: 'web_and_mobile',
     label: PLATFORM_LABELS.web_and_mobile,
-    description: 'Um sistema no navegador e um aplicativo para celular.',
+    description: 'Um sistema no navegador e um aplicativo para celular',
   },
 ];
 
@@ -78,7 +78,7 @@ export function RequestFields({ form }: RequestFieldsProps) {
         rows={7}
         maxLength={REQUEST_LIMITS.descriptionMax}
         count={{ value: description.length, max: REQUEST_LIMITS.descriptionMax }}
-        hint="Conte qual problema ele resolve, quem vai usar e as principais funcionalidades."
+        hint="Conte qual problema ele resolve, quem vai usar e as principais funcionalidades"
         error={errors.description?.message}
         {...register('description')}
       />
@@ -136,7 +136,7 @@ export function RequestFields({ form }: RequestFieldsProps) {
         label="Tem um prazo para receber o projeto?"
         type="date"
         min={hasMounted ? todayInBrazil() : undefined}
-        hint="É só uma referência para a nossa conversa, não um compromisso."
+        hint="É só uma referência para a nossa conversa, não um compromisso"
         error={errors.deadline?.message}
         {...register('deadline')}
       />
@@ -145,7 +145,7 @@ export function RequestFields({ form }: RequestFieldsProps) {
         error={errors.consent?.message}
         label={
           <>
-            Autorizo a Main a usar estes dados para entrar em contato sobre este pedido.{' '}
+            Autorizo a Main a usar estes dados para entrar em contato sobre este pedido{' '}
             <Link
               href={`#${PRIVACY_SECTION_ID}`}
               className="font-normal underline underline-offset-4"

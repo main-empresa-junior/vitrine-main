@@ -39,7 +39,7 @@ async function send(page: Page) {
   await page.getByRole('button', { name: 'Enviar pedido' }).click();
 }
 
-const CONFIRMATION = /Recebemos seu pedido! Vamos entrar em contato em breve pelo seu e-mail\./;
+const CONFIRMATION = /Recebemos seu pedido! Vamos entrar em contato em breve pelo seu e-mail/;
 
 test.describe('project request', () => {
   test('sends a request and shows Orbi confirming it', async ({ page }) => {
@@ -61,7 +61,7 @@ test.describe('project request', () => {
     const card = page.getByRole('article', { name: clientName });
     await expect(card).toBeVisible();
     await card.getByLabel('Status do pedido').selectOption('contacted');
-    await expect(page.getByText('Status do pedido atualizado.')).toBeVisible();
+    await expect(page.getByText('Status do pedido atualizado')).toBeVisible();
     await expectNoAxeViolations(page);
   });
 
@@ -78,9 +78,9 @@ test.describe('project request', () => {
     const summary = page.getByRole('alert', { name: 'Confira antes de enviar' });
     await expect(summary).toBeFocused();
     await expect(summary).toContainText(
-      'Informe o telefone, já que você prefere contato por telefone.',
+      'Informe o telefone, já que você prefere contato por telefone',
     );
-    await expect(summary).toContainText('Escolha uma data a partir de hoje.');
+    await expect(summary).toContainText('Escolha uma data a partir de hoje');
     await expect(page.getByLabel(/^Nome do cliente/)).not.toHaveValue('');
 
     await page.getByLabel(/^Telefone para contato/).fill('44998765432');

@@ -23,7 +23,7 @@ test.describe('dashboard session', () => {
     await page.clock.fastForward('30:05');
     await page.waitForURL(/\/dashboard\/login\?reason=inactive/);
     await expect(
-      page.getByText('Sua sessão expirou por inatividade. Entre novamente.'),
+      page.getByText('Sua sessão expirou por inatividade | Entre novamente'),
     ).toBeVisible();
   });
 

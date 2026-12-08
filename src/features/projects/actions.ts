@@ -72,7 +72,7 @@ async function replaceChildren(
       : { error: null },
   ]);
   if (inserts.some(({ error }) => error)) {
-    return 'Não foi possível salvar funcionalidades, telas e desenvolvedores.';
+    return 'Não foi possível salvar funcionalidades, telas e desenvolvedores';
   }
 
   const oldFeatureIds = (oldFeatures ?? []).map(({ id }) => id);
@@ -104,12 +104,12 @@ export async function saveProject(
     return {
       ok: false,
       error: input.published
-        ? 'Faltam informações para publicar. Confira a lista no topo do formulário.'
-        : 'Confira os campos destacados.',
+        ? 'Faltam informações para publicar | Confira a lista no topo do formulário'
+        : 'Confira os campos destacados',
     };
   }
   if (projectId && !idSchema.safeParse(projectId).success) {
-    return { ok: false, error: 'Projeto não encontrado.' };
+    return { ok: false, error: 'Projeto não encontrado' };
   }
 
   const supabase = await createClient();
@@ -145,16 +145,16 @@ export async function saveProject(
 
 function saveError(code: string): SaveFailure {
   if (code === UNIQUE_VIOLATION) {
-    return { ok: false, error: 'Já existe um projeto com esse endereço.', field: 'slug' };
+    return { ok: false, error: 'Já existe um projeto com esse endereço', field: 'slug' };
   }
-  return { ok: false, error: 'Não foi possível salvar o projeto. Tente de novo.' };
+  return { ok: false, error: 'Não foi possível salvar o projeto | Tente de novo' };
 }
 
 // Funcionalidades, telas e desenvolvedores ficam em outras tabelas: a regra de publicação deles é
 // garantida aqui.
 async function missingForPublishing(id: string): Promise<string | null> {
   const row = await getProjectForEditing(id);
-  if (!row) return 'Projeto não encontrado.';
+  if (!row) return 'Projeto não encontrado';
   const result = projectPublishSchema.safeParse(toFormValues({ ...row, published: true }));
   if (result.success) return null;
   const messages = [...new Set(result.error.issues.map((issue) => issue.message))];
@@ -163,28 +163,28 @@ async function missingForPublishing(id: string): Promise<string | null> {
 
 export async function setProjectPublished(id: string, published: boolean): Promise<ActionResult> {
   await requireTeamMember();
-  if (!idSchema.safeParse(id).success) return { ok: false, error: 'Projeto não encontrado.' };
+  if (!idSchema.safeParse(id).success) return { ok: false, error: 'Projeto não encontrado' };
   if (published) {
     const missing = await missingForPublishing(id);
     if (missing) return { ok: false, error: missing };
   }
   const supabase = await createClient();
   const { error } = await supabase.from('projects').update({ published }).eq('id', id);
-  if (error) return { ok: false, error: 'Não foi possível mudar a publicação.' };
+  if (error) return { ok: false, error: 'Não foi possível mudar a publicação' };
   refreshPublicPages();
   return { ok: true, id };
 }
 
 export async function moveProject(id: string, direction: MoveDirection): Promise<ActionResult> {
   await requireTeamMember();
-  if (!idSchema.safeParse(id).success) return { ok: false, error: 'Projeto não encontrado.' };
+  if (!idSchema.safeParse(id).success) return { ok: false, error: 'Projeto não encontrado' };
   const supabase = await createClient();
   const { data, error } = await supabase
     .from('projects')
     .select('id, position, published')
     .order('position')
     .order('created_at');
-  if (error) return { ok: false, error: 'Não foi possível reordenar.' };
+  if (error) return { ok: false, error: 'Não foi possível reordenar' };
 
   const ordered = moveItem(
     data,
@@ -204,7 +204,7 @@ export async function moveProject(id: string, direction: MoveDirection): Promise
     ),
   );
   if (results.some((result) => result.error))
-    return { ok: false, error: 'Não foi possível reordenar.' };
+    return { ok: false, error: 'Não foi possível reordenar' };
 
   refreshPublicPages();
   return { ok: true, id };
@@ -212,14 +212,14 @@ export async function moveProject(id: string, direction: MoveDirection): Promise
 
 export async function deleteProject(id: string): Promise<ActionResult> {
   await requireTeamMember();
-  if (!idSchema.safeParse(id).success) return { ok: false, error: 'Projeto não encontrado.' };
+  if (!idSchema.safeParse(id).success) return { ok: false, error: 'Projeto não encontrado' };
   const supabase = await createClient();
   const { data: images } = await supabase
     .from('project_images')
     .select('path')
     .eq('project_id', id);
   const { error } = await supabase.from('projects').delete().eq('id', id);
-  if (error) return { ok: false, error: 'Não foi possível excluir o projeto.' };
+  if (error) return { ok: false, error: 'Não foi possível excluir o projeto' };
   const paths = (images ?? []).map(({ path }) => path);
   if (paths.length > 0) await supabase.storage.from(PROJECT_IMAGES_BUCKET).remove(paths);
 

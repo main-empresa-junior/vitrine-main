@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: 'Main | Projetos em órbita', template: '%s | Main' },
   description:
-    'Vitrine dos projetos da Main, empresa júnior de Ciência da Computação e Engenharia de Software da UEM.',
+    'Vitrine dos projetos da Main, empresa júnior de Ciência da Computação e Engenharia de Software da UEM',
   applicationName: 'Main',
   openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Main' },
 };

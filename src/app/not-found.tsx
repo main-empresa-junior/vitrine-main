@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <StatusScreen
       title="Página fora de órbita"
-      message="Não encontramos o que você procurava. Talvez o projeto ainda não tenha sido publicado."
+      message="Não encontramos o que você procurava | Talvez o projeto ainda não tenha sido publicado"
     >
       <ButtonLink href="/">Voltar para a vitrine</ButtonLink>
     </StatusScreen>

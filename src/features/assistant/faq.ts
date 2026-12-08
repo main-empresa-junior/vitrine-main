@@ -16,11 +16,11 @@ export type FaqItem = {
 };
 
 export const WELCOME_MESSAGE =
-  'Oi! Eu sou o Orbi, a assistente virtual da Main. Escolha uma pergunta que eu te respondo.';
+  'Oi! Eu sou o Orbi, a assistente virtual da Main | Escolha uma pergunta que eu te respondo';
 
 export const CONTACT_ID = 'contact';
 export const CONTACT_QUESTION = 'Entrar em contato';
-export const CONTACT_ANSWER = 'Claro! Você pode falar com a gente pelo e-mail abaixo.';
+export const CONTACT_ANSWER = 'Claro! Você pode falar com a gente pelo e-mail abaixo';
 export const CONTACT_EMAIL_LABEL = 'Escrever e-mail';
 export const CONTACT_EMAIL_NOTICE = 'Abrindo seu e-mail…';
 export const CONTACT_EMAIL_SUBJECT = 'Contato pelo site da Main';
@@ -31,7 +31,7 @@ export const FAQ: readonly FaqItem[] = [
     id: 'request',
     question: 'Quero um projeto',
     answer: [
-      'Que ótimo! Conte o que você precisa no formulário de pedido e a gente entra em contato.',
+      'Que ótimo! Conte o que você precisa no formulário de pedido e a gente entra em contato',
     ],
     actions: [
       {

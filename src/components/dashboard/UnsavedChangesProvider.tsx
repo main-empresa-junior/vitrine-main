@@ -45,7 +45,7 @@ export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
         open={pendingHref !== null}
         onClose={() => setPendingHref(null)}
         title="Descartar alterações?"
-        description="As mudanças deste projeto ainda não foram salvas e serão perdidas."
+        description="As mudanças deste projeto ainda não foram salvas e serão perdidas"
         actions={
           <>
             <Button variant="secondary" onClick={() => setPendingHref(null)}>

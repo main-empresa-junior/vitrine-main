@@ -66,10 +66,10 @@ function FieldCount({ id, count }: { id: string; count: CharacterCount }) {
         {count.value}/{count.max}
       </span>
       <span id={id} className="sr-only">
-        Até {count.max} caracteres.
+        Até {count.max} caracteres
       </span>
       <span aria-live="polite" className="sr-only">
-        {isAtLimit ? `Limite de ${count.max} caracteres atingido.` : ''}
+        {isAtLimit ? `Limite de ${count.max} caracteres atingido` : ''}
       </span>
     </>
   );

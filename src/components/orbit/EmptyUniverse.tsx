@@ -36,8 +36,8 @@ export function EmptyUniverse() {
           Um universo esperando o primeiro mundo
         </h1>
         <p className="mt-5 max-w-prose text-lead text-muted">
-          A Main ainda não colocou projetos em órbita por aqui. Em breve, cada projeto que
-          construirmos vai virar um planeta neste sistema.
+          A Main ainda não colocou projetos em órbita por aqui | Em breve, cada projeto que
+          construirmos vai virar um planeta neste sistema
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink href={REQUEST_PROJECT_PATH}>Solicitar projeto</ButtonLink>

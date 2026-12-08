@@ -46,9 +46,7 @@ export function ProjectSearch({ isFiltering, onSearch }: ProjectSearchProps) {
           </Button>
         )}
       </div>
-      {isFiltering && (
-        <p className="text-small text-muted">A ordem só pode ser mudada sem busca.</p>
-      )}
+      {isFiltering && <p className="text-small text-muted">A ordem só pode ser mudada sem busca</p>}
     </form>
   );
 }

@@ -39,7 +39,7 @@ export function ImagesSection() {
         continue;
       }
       const { error } = await storage.upload(check.path, file, { contentType: file.type });
-      if (error) showToast(`${file.name}: não foi possível enviar.`, 'error');
+      if (error) showToast(`${file.name}: não foi possível enviar`, 'error');
       else append({ path: check.path, alt: '' });
     }
     setIsUploading(false);
@@ -49,7 +49,7 @@ export function ImagesSection() {
     <FormSection
       id="images-section"
       title="Telas"
-      description="Capturas do projeto. Até 5 MB cada, em PNG, JPG, WebP ou AVIF. O texto alternativo é obrigatório."
+      description="Capturas do projeto | Até 5 MB cada, em PNG, JPG, WebP ou AVIF | O texto alternativo é obrigatório"
     >
       {fields.length > 0 && (
         <ol className="flex flex-col gap-4">
