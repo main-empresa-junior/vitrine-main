@@ -1,7 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 
 const HELP_BUTTON = { name: 'Tirar uma dúvida com o Orbi' } as const;
-const CORNER_ORBI = '.orbi-mascot';
+const CORNER_ORBI = '[data-help-corner]';
 
 async function openChat(page: Page) {
   await page.goto('/');
@@ -62,7 +62,7 @@ test.describe('Orbi chat', () => {
     await expect(helpButton).toHaveAttribute('aria-expanded', 'false');
   });
 
-  test('closes with the X button and brings the corner Orbi back', async ({ page }) => {
+  test('closes with the X button and brings the help button back', async ({ page }) => {
     const chat = await openChat(page);
     await chat.getByRole('button', { name: 'Fechar conversa' }).click();
     await expect(chat).toBeHidden();
