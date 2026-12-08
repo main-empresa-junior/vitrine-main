@@ -36,7 +36,7 @@ export function DashboardHeaderItems({ email, placement }: DashboardHeaderItemsP
         );
       case 'site':
         return (
-          <GuardedLink href="/#sobre" variant="secondary" size="sm" className={width}>
+          <GuardedLink href="/" variant="secondary" size="sm" className={width}>
             Voltar ao site
           </GuardedLink>
         );

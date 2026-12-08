@@ -6,7 +6,7 @@ import {
   CONTACT_EMAIL_NOTICE,
   CONTACT_EMAIL_SUBJECT,
 } from '@/features/assistant/faq';
-import { CONTACT_EMAIL, contactMailto } from '@/lib/contact';
+import { CONTACT_ADDRESS, CONTACT_EMAIL, contactMailto } from '@/lib/contact';
 
 import { ChatActionLink, type FollowAction } from './ChatActionLink';
 
@@ -37,6 +37,7 @@ export function ContactCard({ isDisabled, onFollow }: ContactCardProps) {
   return (
     <>
       <p className="font-semibold break-all">{CONTACT_EMAIL}</p>
+      <p>{CONTACT_ADDRESS}</p>
       <div className="flex flex-wrap gap-2">
         <ChatActionLink action={EMAIL_ACTION} isDisabled={isDisabled} onFollow={onFollow} />
         <Button

@@ -11,15 +11,15 @@ test.describe('mobile menu', () => {
     await menuButton.click();
     const menu = page.getByRole('dialog', { name: 'Menu' });
     await expect(menu).toBeVisible();
-    for (const name of ['Projetos', 'Sobre a Main', 'Contato', 'Área da equipe']) {
+    for (const name of ['Projetos', 'Contato', 'Solicitar projeto', 'Área da equipe']) {
       await expect(menu.getByRole('link', { name })).toBeVisible();
     }
     await expect(menu.getByRole('link', { name: 'Projetos' })).toBeFocused();
 
-    await menu.getByRole('link', { name: 'Sobre a Main' }).click();
+    await menu.getByRole('link', { name: 'Contato' }).click();
     await expect(menu).toBeHidden();
-    await expect(page).toHaveURL(/#sobre$/);
-    await expect(page.getByRole('heading', { name: 'Sobre a Main' })).toBeInViewport();
+    await expect(page).toHaveURL(/#contato$/);
+    await expect(page.getByRole('heading', { name: 'Contato' })).toBeInViewport();
   });
 
   test('closes with Escape and returns focus to the menu button', async ({ page }) => {

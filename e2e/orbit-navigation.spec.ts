@@ -54,7 +54,7 @@ async function travelToSecondOrbit(page: Page): Promise<void> {
 }
 
 test.describe('orbit interface visibility', () => {
-  for (const hash of ['#todos', '#sobre']) {
+  for (const hash of ['#todos', '#contato']) {
     test(`is hidden when arriving at ${hash}`, async ({ page }) => {
       await openHome(page, hash);
       await expectOrbitUiHidden(page);
@@ -70,7 +70,7 @@ test.describe('orbit interface visibility', () => {
 });
 
 test.describe('orbit travel after anchor navigation', () => {
-  for (const hash of ['#sobre', '#todos']) {
+  for (const hash of ['#contato', '#todos']) {
     test(`works after arriving at ${hash} and scrolling back up`, async ({ page }) => {
       await openHome(page, hash);
       await scrollToOrbitTop(page);
@@ -79,7 +79,7 @@ test.describe('orbit travel after anchor navigation', () => {
     });
   }
 
-  test('works after leaving the home and coming back through a link to #sobre', async ({
+  test('works after leaving the home and coming back through a link to #todos', async ({
     page,
   }) => {
     await openHome(page);
@@ -89,9 +89,9 @@ test.describe('orbit travel after anchor navigation', () => {
     await expect(page).toHaveURL(/\/projects\//);
     await page
       .getByRole('navigation', { name: 'Principal' })
-      .getByRole('link', { name: 'Sobre a Main' })
+      .getByRole('link', { name: 'Projetos' })
       .click();
-    await expect(page).toHaveURL(/\/#sobre$/);
+    await expect(page).toHaveURL(/\/#todos$/);
     await scrollToOrbitTop(page);
     await travelToSecondOrbit(page);
   });
@@ -99,7 +99,7 @@ test.describe('orbit travel after anchor navigation', () => {
   test('shows the trip when the travel button is clicked as soon as it scrolls into view', async ({
     page,
   }) => {
-    await openHome(page, '#sobre');
+    await openHome(page, '#contato');
     const travelButton = page.getByRole('button', { name: /^Viajar para a órbita 2/ });
     test.skip((await travelButton.count()) === 0, NEEDS_TWO_ORBITS);
     await page.mouse.move(700, 450);

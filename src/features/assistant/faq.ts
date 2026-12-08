@@ -45,9 +45,6 @@ export const FAQ: readonly FaqItem[] = [
     id: 'about',
     question: 'O que é a Main?',
     answer: ['[O que é a Main, cursos e universidade]'],
-    actions: [
-      { label: 'Conhecer a Main', href: '/#sobre', notice: 'Redirecionando para Sobre a Main…' },
-    ],
   },
   {
     id: 'projects',

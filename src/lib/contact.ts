@@ -7,3 +7,5 @@ export function contactMailto(subject = CONTACT_SUBJECT, body?: string): string 
   const bodyQuery = body ? `&body=${encodeURIComponent(body)}` : '';
   return `mailto:${CONTACT_EMAIL}?${query}${bodyQuery}`;
 }
+
+export const CONTACT_ADDRESS = 'Bloco C56, sala 111 no DIN/UEM';
