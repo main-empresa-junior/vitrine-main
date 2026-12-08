@@ -109,9 +109,12 @@ export function ProjectEditor({ initialValues, projectId }: ProjectEditorProps) 
           <ImagesSection />
         </div>
         <div className="lg:col-span-2">
-          <div className="flex flex-col gap-4 lg:sticky lg:top-6">
-            <ProjectPreview projectId={projectId} />
-            <div className="flex flex-wrap gap-3">
+          {/* A coluna cabe na tela: a prévia rola por dentro e os botões de salvar ficam sempre à vista. */}
+          <div className="flex flex-col gap-4 lg:sticky lg:top-0 lg:max-h-dvh lg:py-6">
+            <div className="lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain">
+              <ProjectPreview projectId={projectId} />
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
               <Button
                 variant="secondary"
                 disabled={isPending}
