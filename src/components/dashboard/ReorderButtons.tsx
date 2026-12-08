@@ -58,9 +58,9 @@ export function ReorderButtons({
       </Button>
       {onRemove && (
         <Button
-          variant="ghost"
+          variant="dangerGhost"
           size="sm"
-          className="px-0 text-danger"
+          className="px-0"
           disabled={disabled}
           onClick={onRemove}
           aria-label={`Remover ${itemLabel}`}

@@ -45,9 +45,9 @@ export function ProjectActions({
         onMove={onMove}
       />
       <Button
-        variant="ghost"
+        variant="dangerGhost"
         size="sm"
-        className="px-0 text-danger"
+        className="px-0"
         disabled={isBusy}
         onClick={onDelete}
         aria-label={`Excluir ${project.name}`}

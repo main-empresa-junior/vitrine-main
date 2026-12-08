@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils/cn';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'dangerGhost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
@@ -8,6 +8,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   secondary: 'border-border text-foreground hover:border-focus',
   ghost: 'text-foreground hover:bg-surface-strong',
   danger: 'bg-danger-700 text-white hover:brightness-110',
+  // Ação destrutiva discreta (ícone de excluir): vermelha, sem fundo.
+  dangerGhost: 'text-danger hover:bg-surface-strong',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
