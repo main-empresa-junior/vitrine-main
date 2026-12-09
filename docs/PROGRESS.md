@@ -325,9 +325,10 @@ Próximo: criar a conta do Resend com `mainej@uem.br` e definir `RESEND_API_KEY`
 - **Canto:** só o botão "?" (cor única), com o convite "Dúvidas? Fale com o Orbi" ao passar o
   mouse ou focar; as brincadeiras do Orbi e o `orbi-actions` saíram.
 - **Sobre e contato:** a seção "Sobre a Main" saiu; o rodapé "Contato" (em todas as páginas) tem o
-  e-mail, "Bloco C56, sala 111, DIN/UEM — Maringá, PR", o botão "Solicitar projeto" e uma faixa
+  e-mail, "Bloco C56, sala 111, DIN/UEM — Maringá, PR", e uma faixa
   centralizada com MAIN, UEM e "Vitrine desenvolvida pela MAIN". O link "Contato" do cabeçalho
-  aponta para `#contato`; o chat também mostra o endereço.
+  aponta para `#contato`; o chat também mostra o endereço. O botão "Solicitar projeto"
+  saiu do rodapé (fica no cabeçalho, no menu e no chat).
 - **Botões:** primários com uma cor só (`brand-violet`, 4,6:1 com branco), preenchendo até a
   borda; cada variante pinta a própria borda (o `cn` não usa tailwind-merge, então duas cores de
   borda ou de texto brigavam: era por isso que o ícone de excluir não ficava vermelho; agora há a
