@@ -1,6 +1,4 @@
-import { ButtonLink } from '@/components/ui/ButtonLink';
 import { CONTACT_ADDRESS, CONTACT_CITY, CONTACT_EMAIL, contactMailto } from '@/lib/contact';
-import { REQUEST_PROJECT_PATH } from '@/lib/site';
 
 import { ContactItem } from './ContactItem';
 
@@ -17,7 +15,6 @@ export function SiteFooter() {
             Contato
           </h2>
           <p className="text-muted">Tem um projeto em mente? Conte para a gente</p>
-          <ButtonLink href={REQUEST_PROJECT_PATH}>Solicitar projeto</ButtonLink>
         </div>
         <>
           {CONTACT_EMAIL && (
