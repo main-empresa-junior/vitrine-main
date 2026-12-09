@@ -102,22 +102,22 @@ describe('buildProjectRequestEmail', () => {
       clientName: '<b>Loja</b>\nBcc: alguem@x.com',
       description: 'Quero um site <script>alert(1)</script> com <a href="https://x">link</a>.',
     });
-    const email = buildProjectRequestEmail(request, 'mainej@uem.br');
+    const email = buildProjectRequestEmail(request, 'mainjr@uem.br');
     expect(email.html).not.toContain('<script>');
     expect(email.html).not.toContain('<a href');
     expect(email.html).toContain('&lt;script&gt;');
     expect(email.subject).toBe('Novo pedido de projeto: <b>Loja</b> Bcc: alguem@x.com');
     expect(email.replyTo).toBe('contato@padaria.com.br');
-    expect(email.to).toBe('mainej@uem.br');
+    expect(email.to).toBe('mainjr@uem.br');
   });
 });
 
 describe('toResendPayload', () => {
   it('sends to the team and lets them reply straight to the client', () => {
-    const message = buildProjectRequestEmail(projectRequestSchema.parse(VALID), 'mainej@uem.br');
+    const message = buildProjectRequestEmail(projectRequestSchema.parse(VALID), 'mainjr@uem.br');
     expect(toResendPayload(message, 'Vitrine <onboarding@resend.dev>')).toEqual({
       from: 'Vitrine <onboarding@resend.dev>',
-      to: ['mainej@uem.br'],
+      to: ['mainjr@uem.br'],
       reply_to: 'contato@padaria.com.br',
       subject: 'Novo pedido de projeto: Padaria Pão Quente',
       text: message.text,

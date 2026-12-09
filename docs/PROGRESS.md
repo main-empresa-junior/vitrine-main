@@ -308,7 +308,7 @@ usuário de teste.
 - **E-mail:** montado e escapado (`email.ts`, testado) e enviado pelo Resend, pela API REST
   (`mailer.ts`, sem pacote novo). Sem `RESEND_API_KEY`, só fica registrado no servidor; os testes de
   ponta a ponta forçam esse modo. Sem domínio próprio, a conta do Resend precisa ser a de
-  `mainej@uem.br`.
+  `mainjr@uem.br`.
 - **Sessão:** 30 min de inatividade com aviso 2 min antes (contagem compartilhada entre abas),
   8 h no máximo desde o login (claim `amr`), conferidas no proxy e no `requireTeamMember`; sair
   numa aba desconecta as outras e encerra a sessão no Supabase. Tempos em `session-limits.ts`.
@@ -317,7 +317,7 @@ usuário de teste.
   confirmação. Os testes que precisam de login (pedido no painel, inatividade, abas) não foram
   rodados aqui.
 
-Próximo: criar a conta do Resend com `mainej@uem.br` e definir `RESEND_API_KEY` e
+Próximo: criar a conta do Resend com `mainjr@uem.br` e definir `RESEND_API_KEY` e
 `PROJECT_REQUEST_EMAIL_TO` no `.env.local` e na Vercel; confirmar o prazo de guarda dos dados; conferir uma vez, com login real, que o `amr` traz o horário do login.
 
 ## Ajustes de dezembro: canto, contato, botões, rolagem, carregamento e painel (concluída)

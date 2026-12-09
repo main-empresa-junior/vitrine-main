@@ -57,7 +57,7 @@ privacy page.
 | `SUPABASE_SECRET_KEY`                  | Server-only secret key, used only to invite and remove people |
 | `NEXT_PUBLIC_CONTACT_EMAIL`            | Main contact email, used by Orbi's question button and footer |
 | `NEXT_PUBLIC_SITE_URL`                 | Public URL of the site, used for metadata, sitemap and robots |
-| `PROJECT_REQUEST_EMAIL_TO`             | Where each new project request is emailed (`mainej@uem.br`)   |
+| `PROJECT_REQUEST_EMAIL_TO`             | Where each new project request is emailed (`mainjr@uem.br`)   |
 | `PROJECT_REQUEST_IP_SALT`              | Random secret mixed into the IP hash used by the rate limit   |
 | `RESEND_API_KEY`                       | Resend API key; empty = request emails are only logged        |
 | `RESEND_FROM`                          | Optional sender; defaults to `onboarding@resend.dev`          |
@@ -73,7 +73,7 @@ changes their status at `/dashboard/requests`. After saving, the server emails t
 request stays saved and the failure is logged. Without `RESEND_API_KEY` (development and the
 end-to-end tests) the email is only logged.
 
-Resend setup: create the Resend account **with `mainej@uem.br`** (the free plan, 100 emails a day,
+Resend setup: create the Resend account **with `mainjr@uem.br`** (the free plan, 100 emails a day,
 is enough), create an API key with "Sending access" and set `RESEND_API_KEY` in `.env.local` and in
 Vercel. Until Main has its own domain, Resend only delivers from `onboarding@resend.dev` to the
 account owner's address, so `PROJECT_REQUEST_EMAIL_TO` must be that same address. With a domain,
