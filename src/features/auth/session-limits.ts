@@ -9,7 +9,14 @@ export const SESSION_LIMITS = {
   warningMs: 2 * MINUTE_MS,
   // Com ou sem atividade, a sessão acaba este tempo depois do login.
   maxSessionMs: 8 * HOUR_MS,
+  // Sem o registro de atividade, só um login deste tempo para cá conta como ativo.
+  freshSignInMs: 2 * MINUTE_MS,
+  // Com atividade na página (sem trocar de rota), o navegador avisa o servidor nesse intervalo.
+  keepAliveMs: 5 * MINUTE_MS,
 } as const;
+
+// Cookie com o horário da última requisição ao painel; vence junto com a inatividade.
+export const ACTIVITY_COOKIE = 'dashboard-activity';
 
 export type SignOutReason = 'inactive' | 'expired' | 'elsewhere' | 'removed' | 'invite';
 
@@ -51,6 +58,18 @@ export function signedInAtMs(claims: { amr?: unknown }): number | null {
 export function isSessionTooOld(claims: { amr?: unknown }, nowMs: number): boolean {
   const signedInAt = signedInAtMs(claims);
   return signedInAt === null || nowMs - signedInAt >= SESSION_LIMITS.maxSessionMs;
+}
+
+// Inatividade conferida no servidor: sem registro recente de atividade, a sessão acabou, mesmo que
+// o navegador tenha ficado fechado (o aviso do painel só conta enquanto a página está aberta).
+export function isInactiveOnServer(
+  lastActivityMs: number | null,
+  claims: { amr?: unknown },
+  nowMs: number,
+): boolean {
+  if (lastActivityMs !== null) return nowMs - lastActivityMs >= SESSION_LIMITS.inactivityMs;
+  const signedInAt = signedInAtMs(claims);
+  return signedInAt === null || nowMs - signedInAt >= SESSION_LIMITS.freshSignInMs;
 }
 
 export type InactivityState =

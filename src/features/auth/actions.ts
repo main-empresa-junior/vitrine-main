@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/server';
 
 import { getSafeDashboardPath } from './safe-redirect';
 import { type SignInInput, signInSchema } from './schema';
+import { requireTeamMember } from './session';
 import { SIGN_OUT_REASONS, type SignOutReason } from './session-limits';
 
 const LOGIN_PATH = '/dashboard/login';
@@ -37,6 +38,12 @@ async function endSession(query = ''): Promise<never> {
   const supabase = await createClient();
   await supabase.auth.signOut({ scope: 'local' });
   redirect(`${LOGIN_PATH}${query}`);
+}
+
+// Chamada pelo painel quando há atividade sem troca de página: a requisição passa pelo proxy, que
+// renova o registro de atividade.
+export async function keepSessionAlive(): Promise<void> {
+  await requireTeamMember();
 }
 
 export async function signOut(): Promise<never> {

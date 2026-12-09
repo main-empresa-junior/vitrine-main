@@ -359,3 +359,14 @@ Próximo: criar a conta do Resend com `mainjr@uem.br` e definir `RESEND_API_KEY`
   com a sessão depois do `#`, e o formato com `token_hash`) e leva a "Definir senha". Conta fora da tabela
   perde o acesso na hora. Configuração do Supabase (chave, modelo do e-mail, URLs e SMTP) no README.
   Não testado com convite real: falta a chave e o SMTP.
+
+## Correção: inatividade conferida no servidor
+
+- Problema visto num celular: o painel abriu sem login depois de muito tempo. O limite de 8 horas
+  estava certo (o `amr` guarda o horário do login, conferido no banco), mas a inatividade só era
+  contada com a página aberta; ao reabrir, a contagem recomeçava.
+- Agora o proxy guarda a última requisição ao painel num cookie `httpOnly` de 30 minutos
+  (`dashboard-activity`); sem ele, só um login dos últimos 2 minutos conta como ativo, e o resto
+  sai com "Sua sessão expirou por inatividade". Com a página aberta e atividade sem trocar de rota,
+  o painel avisa o servidor a cada 5 minutos (`keepSessionAlive`). Regra pura em
+  `isInactiveOnServer`, testada.

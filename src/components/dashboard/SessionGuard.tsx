@@ -5,11 +5,12 @@ import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
-import { signOut, signOutBecause } from '@/features/auth/actions';
+import { keepSessionAlive, signOut, signOutBecause } from '@/features/auth/actions';
 import {
   formatCountdown,
   type InactivityState,
   inactivityState,
+  SESSION_LIMITS,
 } from '@/features/auth/session-limits';
 
 import {
@@ -29,13 +30,24 @@ export function SessionGuard() {
   const router = useRouter();
   const isWarningRef = useRef(false);
   const hasExpiredRef = useRef(false);
+  const lastKeepAliveRef = useRef(0);
 
   useEffect(() => {
     shareActivity(Date.now());
 
+    // Trabalhando numa página só (um formulário longo), o servidor também precisa saber.
+    function keepServerInformed(now: number) {
+      if (now - lastKeepAliveRef.current < SESSION_LIMITS.keepAliveMs) return;
+      lastKeepAliveRef.current = now;
+      void keepSessionAlive();
+    }
+
     function recordActivity() {
       // Com o aviso aberto, só "Continuar conectado" mantém a sessão.
-      if (!isWarningRef.current) shareActivity(Date.now());
+      if (isWarningRef.current) return;
+      const now = Date.now();
+      shareActivity(now);
+      keepServerInformed(now);
     }
     for (const type of ACTIVITY_EVENTS) {
       window.addEventListener(type, recordActivity, { capture: true, passive: true });
@@ -68,6 +80,8 @@ export function SessionGuard() {
   function stayConnected() {
     isWarningRef.current = false;
     shareActivity(Date.now());
+    lastKeepAliveRef.current = Date.now();
+    void keepSessionAlive();
     setState({ kind: 'active' });
   }
 

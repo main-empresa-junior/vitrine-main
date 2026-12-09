@@ -1,7 +1,12 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 
-import { isSessionTooOld } from '@/features/auth/session-limits';
+import {
+  ACTIVITY_COOKIE,
+  isInactiveOnServer,
+  isSessionTooOld,
+  SESSION_LIMITS,
+} from '@/features/auth/session-limits';
 import type { Database } from '@/types/database';
 
 import { supabaseEnv } from './env';
@@ -34,10 +39,25 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   const { pathname, search } = request.nextUrl;
   const isLoginPage = pathname === LOGIN_PATH;
 
+  const now = Date.now();
+
   // Limite de 8 horas desde o login, conferido aqui e não só no navegador.
-  if (claims && isSessionTooOld(claims, Date.now())) {
+  if (claims && isSessionTooOld(claims, now)) {
     await supabase.auth.signOut({ scope: 'local' });
+    response.cookies.delete(ACTIVITY_COOKIE);
     return redirectKeepingCookies(request, response, LOGIN_PATH, { reason: 'expired' });
+  }
+
+  // 30 minutos sem nenhuma requisição ao painel (aba fechada, celular guardado): a sessão acaba.
+  const lastActivity = Number(request.cookies.get(ACTIVITY_COOKIE)?.value);
+  if (
+    claims &&
+    isInactiveOnServer(Number.isFinite(lastActivity) ? lastActivity : null, claims, now)
+  ) {
+    await supabase.auth.signOut({ scope: 'local' });
+    response.cookies.delete(ACTIVITY_COOKIE);
+    if (isLoginPage) return response;
+    return redirectKeepingCookies(request, response, LOGIN_PATH, { reason: 'inactive' });
   }
 
   // Chegar ao login com um motivo (sessão vencida, acesso removido) encerra a sessão que sobrou.
@@ -50,6 +70,16 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
 
   if (!isSignedIn && !isLoginPage) {
     return redirectKeepingCookies(request, response, LOGIN_PATH, { next: pathname + search });
+  }
+
+  if (isSignedIn) {
+    response.cookies.set(ACTIVITY_COOKIE, String(now), {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      maxAge: SESSION_LIMITS.inactivityMs / 1000,
+    });
   }
 
   if (isSignedIn && isLoginPage) {

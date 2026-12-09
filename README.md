@@ -102,7 +102,11 @@ Times live in `src/features/auth/session-limits.ts`:
 | `warningMs`    | 2 minutes  | How early the "session will expire" dialog appears              |
 | `maxSessionMs` | 8 hours    | Hard limit since sign-in, checked in the proxy and every action |
 
-The 8-hour limit reads the sign-in time from the `amr` claim of the Supabase token. Signing out
+Inactivity is enforced twice: the dashboard warns and signs out while it is open, and the proxy
+records each dashboard request in an `httpOnly` cookie that lasts 30 minutes, so a browser or phone
+that comes back later is signed out on its first request. Pages that stay open with activity but
+no navigation ping the server every 5 minutes. The 8-hour limit reads the sign-in time from the
+`amr` claim of the Supabase token. Signing out
 in one tab signs out every dashboard tab, and the session is ended in Supabase too.
 
 On the Supabase **Pro** plan, **Authentication → Sessions** can reinforce this: set **Time-box

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   formatCountdown,
   inactivityState,
+  isInactiveOnServer,
   isSessionTooOld,
   SESSION_LIMITS,
   signedInAtMs,
@@ -59,6 +60,26 @@ describe('inactivityState', () => {
   it('expires after 30 minutes without activity', () => {
     const now = lastActivity + SESSION_LIMITS.inactivityMs;
     expect(inactivityState(lastActivity, now)).toEqual({ kind: 'expired' });
+  });
+});
+
+describe('isInactiveOnServer', () => {
+  const claims = { amr: [{ method: 'password', timestamp: LOGIN_SECONDS }] };
+
+  it('keeps the session while requests arrive within 30 minutes', () => {
+    const lastActivity = LOGIN_MS + 60_000;
+    expect(
+      isInactiveOnServer(lastActivity, claims, lastActivity + SESSION_LIMITS.inactivityMs - 1),
+    ).toBe(false);
+    expect(
+      isInactiveOnServer(lastActivity, claims, lastActivity + SESSION_LIMITS.inactivityMs),
+    ).toBe(true);
+  });
+
+  it('accepts a missing record only right after signing in', () => {
+    expect(isInactiveOnServer(null, claims, LOGIN_MS + 30_000)).toBe(false);
+    expect(isInactiveOnServer(null, claims, LOGIN_MS + SESSION_LIMITS.freshSignInMs)).toBe(true);
+    expect(isInactiveOnServer(null, {}, LOGIN_MS)).toBe(true);
   });
 });
 
