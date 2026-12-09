@@ -149,6 +149,8 @@ One-time Supabase setup:
 4. **SMTP:** Supabase's built-in email only reaches a few addresses per hour. Set a custom SMTP
    in **Authentication → Emails → SMTP Settings** (for example Resend's SMTP once Main has its own
    domain, or a Main mailbox) so invites reach anyone.
+   Without it, when Supabase cannot send the invite email, the dashboard still creates the invite
+   and shows a one-time link for the admin to copy and send (WhatsApp, their own email).
 
 ## Creating the first account
 

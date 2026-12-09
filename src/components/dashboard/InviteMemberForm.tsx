@@ -1,6 +1,6 @@
 'use client';
 
-import { useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
@@ -10,6 +10,7 @@ import { useToast } from '@/components/ui/ToastProvider';
 import { inviteTeamMember } from '@/features/team/actions';
 import { type InviteInput, inviteSchema } from '@/features/team/schema';
 
+import { ManualInviteLink } from './ManualInviteLink';
 import { TeamMemberFields } from './TeamMemberFields';
 
 // O cargo começa sem escolha: a lista abre em "Escolha o cargo".
@@ -18,6 +19,7 @@ const EMPTY_INVITE: Partial<InviteInput> = { name: '', email: '', isAdmin: false
 export function InviteMemberForm() {
   const showToast = useToast();
   const [isPending, startTransition] = useTransition();
+  const [manualInvite, setManualInvite] = useState<{ email: string; link: string } | null>(null);
   const form = useForm<InviteInput>({
     resolver: zodResolver(inviteSchema),
     defaultValues: EMPTY_INVITE,
@@ -27,13 +29,18 @@ export function InviteMemberForm() {
     startTransition(async () => {
       const result = await inviteTeamMember(values);
       if (result.ok) {
-        showToast(`Convite enviado para ${values.email}`, 'success');
+        if (result.manualLink) setManualInvite({ email: values.email, link: result.manualLink });
+        else showToast(`Convite enviado para ${values.email}`, 'success');
         form.reset(EMPTY_INVITE);
       } else {
         showToast(result.error, 'error');
       }
     });
   });
+
+  if (manualInvite) {
+    return <ManualInviteLink {...manualInvite} onDone={() => setManualInvite(null)} />;
+  }
 
   return (
     <FormProvider {...form}>

@@ -370,3 +370,10 @@ Próximo: criar a conta do Resend com `mainjr@uem.br` e definir `RESEND_API_KEY`
   sai com "Sua sessão expirou por inatividade". Com a página aberta e atividade sem trocar de rota,
   o painel avisa o servidor a cada 5 minutos (`keepSessionAlive`). Regra pura em
   `isInactiveOnServer`, testada.
+
+## Correção: convite sem SMTP próprio
+
+- O segundo convite falhou porque o envio embutido do Supabase só manda poucos e-mails, e só para
+  a equipe do projeto; a mensagem escondia o motivo. Agora o erro real vai para o log e, quando o
+  Supabase não manda o e-mail, o painel gera o mesmo convite como link (`generateLink`) e mostra
+  "Copiar link" para quem convida enviar à pessoa. Com SMTP próprio, o e-mail volta a sair sozinho.
